@@ -1,13 +1,27 @@
-# KaririCode Framework: Data Structure Component
+# KaririCode Data Structure
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](README.md)
-[![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
+[![CI](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml)
+[![Packagist](https://img.shields.io/packagist/v/kariricode/data-structure)](https://packagist.org/packages/kariricode/data-structure)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Composer](https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white)
-![Data Structures](https://img.shields.io/badge/Data_Structures-E74C3C?style=for-the-badge&logo=data-structures&logoColor=white)
+Typed lists, stacks, queues, maps, sets and heaps for PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap and more.
 
 The **KaririCode Data Structure** component provides a collection of advanced data structures implemented in PHP, designed with strong typing and object-oriented principles. It includes implementations for various common structures like dynamic arrays, linked lists, heaps, queues, maps, sets, and stacks.
+
+[Português](README.pt-br.md)
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Development](#development)
+- [Security](#security)
+- [Contributing](#contributing)
+- [Changelog](#changelog)
+- [License](#license)
 
 ## Features
 
@@ -20,6 +34,11 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - **ArrayDeque**: A double-ended queue using a circular array with amortized O(1) operations at both ends.
 - **ArrayStack**: A stack implemented using a dynamic array, providing O(1) complexity for push, pop, and peek operations.
 
+## Requirements
+
+- PHP ^8.3
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
+
 ## Installation
 
 To install the **KaririCode DataStructure** component, use the following command:
@@ -28,7 +47,7 @@ To install the **KaririCode DataStructure** component, use the following command
 composer require kariricode/data-structure
 ```
 
-## Basic Usage
+## Usage
 
 ### ArrayList Example
 
@@ -135,17 +154,22 @@ kcode quality --docker    # the same gate inside the kcode PHP container
 
 Project overrides go in `devkit.php` (`kcode init --config` writes a template); run `kcode init` after editing it. `kcode clean --all` removes `.kcode/`.
 
+## Security
+
+Report a vulnerability privately through
+[GitHub security advisories](https://github.com/KaririCode-PHP/data-structure/security/advisories/new);
+please do not open a public issue.
+
+## Contributing
+
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/data-structure/issues); pull
+requests must pass the CI gates.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## Support and Community
-
-- **Documentation**: [https://kariricode.org](https://kariricode.org)
-- **Issue Tracker**: [GitHub Issues](https://github.com/KaririCode-Framework/kariricode-datastructure/issues)
-- **Community**: [KaririCode Club Community](https://kariricode.club)
-- **Professional Support**: For enterprise-level support, contact us at support@kariricode.org
-
----
-
-Built with ❤️ by the KaririCode team. Maintained by Walmir Silva - [walmir.silva@kariricode.org](mailto:walmir.silva@kariricode.org)
+[MIT](LICENSE) © KaririCode Framework

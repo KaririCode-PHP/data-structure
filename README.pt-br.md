@@ -1,15 +1,29 @@
-# KaririCode Framework: Data Structure Component
+# KaririCode Data Structure
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](README.md)
-[![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
+[![CI](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml)
+[![Packagist](https://img.shields.io/packagist/v/kariricode/data-structure)](https://packagist.org/packages/kariricode/data-structure)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Composer](https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white)
-![Estruturas de Dados](https://img.shields.io/badge/Estruturas_de_Dados-E74C3C?style=for-the-badge&logo=data-structures&logoColor=white)
+Listas, pilhas, filas, mapas, conjuntos e heaps tipados para PHP, como ArrayList, LinkedList, HashMap e TreeMap.
 
 O **KaririCode Data Structure** é um componente que fornece uma coleção de estruturas de dados avançadas implementadas em PHP, com foco em tipagem forte e princípios de programação orientada a objetos. Ele inclui implementações de diversas estruturas comuns, como arrays dinâmicos, listas encadeadas, heaps, filas, mapas, conjuntos e pilhas.
 
-## Funcionalidades
+[English](README.md)
+
+## Sumário
+
+- [Recursos](#recursos)
+- [Requisitos](#requisitos)
+- [Instalação](#instalação)
+- [Uso](#uso)
+- [Desenvolvimento](#desenvolvimento)
+- [Segurança](#segurança)
+- [Contribuição](#contribuição)
+- [Histórico de mudanças](#histórico-de-mudanças)
+- [Licença](#licença)
+
+## Recursos
 
 - **ArrayList**: Um array dinâmico que oferece acesso rápido e complexidade amortizada O(1) para adicionar elementos.
 - **LinkedList**: Uma lista duplamente encadeada com inserção e remoção O(1) nas extremidades e O(n) para acesso em índices arbitrários.
@@ -20,6 +34,11 @@ O **KaririCode Data Structure** é um componente que fornece uma coleção de es
 - **ArrayDeque**: Uma fila de duas extremidades usando um array circular com operações amortizadas O(1) nas duas extremidades.
 - **ArrayStack**: Uma pilha implementada usando um array dinâmico, fornecendo complexidade O(1) para `push`, `pop` e `peek`.
 
+## Requisitos
+
+- PHP ^8.3
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
+
 ## Instalação
 
 Para instalar o componente **KaririCode DataStructure**, utilize o seguinte comando:
@@ -28,7 +47,7 @@ Para instalar o componente **KaririCode DataStructure**, utilize o seguinte coma
 composer require kariricode/data-structure
 ```
 
-## Exemplos de Uso
+## Uso
 
 ### Exemplo de ArrayList
 
@@ -135,17 +154,22 @@ kcode quality --docker    # o mesmo gate dentro do container PHP do kcode
 
 Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo); rode `kcode init` depois de editá-lo. `kcode clean --all` remove `.kcode/`.
 
+## Segurança
+
+Relate vulnerabilidades em particular pelos
+[avisos de segurança do GitHub](https://github.com/KaririCode-PHP/data-structure/security/advisories/new);
+não abra issue pública.
+
+## Contribuição
+
+Dúvidas e relatos de bugs vão para as
+[issues do GitHub](https://github.com/KaririCode-PHP/data-structure/issues);
+pull requests precisam passar em os gates do CI.
+
+## Histórico de mudanças
+
+Veja o [CHANGELOG.md](CHANGELOG.md).
+
 ## Licença
 
-Este projeto é licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## Suporte e Comunidade
-
-- **Documentação**: [https://kariricode.org](https://kariricode.org)
-- **Rastreador de Problemas**: [GitHub Issues](https://github.com/KaririCode-Framework/kariricode-datastructure/issues)
-- **Comunidade**: [KaririCode Club Community](https://kariricode.club)
-- **Suporte Profissional**: Para suporte empresarial, entre em contato conosco pelo e-mail support@kariricode.org
-
----
-
-Feito com ❤️ pela equipe KaririCode. Mantido por Walmir Silva - [walmir.silva@kariricode.org](mailto:walmir.silva@kariricode.org)
+[MIT](LICENSE) © KaririCode Framework
