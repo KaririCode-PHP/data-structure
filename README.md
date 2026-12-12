@@ -17,6 +17,7 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Limits](#limits)
 - [Compatibility](#compatibility)
 - [Development](#development)
 - [Security](#security)
@@ -128,6 +129,14 @@ $deque->addLast("Last");
 echo $deque->peekLast(); // Outputs: Last
 $deque->removeLast();    // Removes "Last"
 ```
+
+## Limits
+
+- No collection caps its size: one filled from untrusted input can exhaust memory ([SECURITY.md](SECURITY.md)).
+- `TreeMap`, `TreeSet` and `BinaryHeap` order keys with PHP's comparison: keys of mixed types compare as PHP compares them.
+- `ArrayList` keys are ints or strings; any other key type is refused at runtime.
+- `BinaryHeap::insert()` at an index exists for the `Collection` contract and re-heapifies after it: the heap order, not the index, decides where the element ends up.
+- The collections hold `mixed`: they carry no generic types for static analysis.
 
 ## Compatibility
 
