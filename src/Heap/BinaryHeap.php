@@ -20,6 +20,7 @@ use KaririCode\Contract\DataStructure\Heap;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class BinaryHeap implements Heap, Countable
 {
@@ -84,8 +85,8 @@ class BinaryHeap implements Heap, Countable
 
         if ($index < $this->size()) {
             $this->heap[$index] = $lastElement;
-            $this->heapifyUp((int) $index);
-            $this->heapifyDown((int) $index);
+            $this->heapifyUp($index);
+            $this->heapifyDown($index);
         }
 
         return true;

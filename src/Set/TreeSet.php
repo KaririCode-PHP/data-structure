@@ -22,6 +22,7 @@ use KaririCode\DataStructure\Map\TreeMap;
  *
  * @implements \IteratorAggregate<int, mixed>
  * @implements Set<mixed>
+ * @api
  */
 class TreeSet implements Set, \IteratorAggregate
 {

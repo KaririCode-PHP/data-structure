@@ -64,3 +64,4 @@ tests/lista_de_arquivos.php
 
 # KaririCode Devkit (generated, see devkit.php)
 /.kcode/
+.phpunit.cache/

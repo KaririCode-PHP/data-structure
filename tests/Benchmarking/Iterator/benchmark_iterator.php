@@ -124,9 +124,9 @@ class IteratorBenchmark
     {
         foreach ($results as $name => $result) {
             printf(
-                "%s:\n" .
-                "  Time: %.6f seconds\n" .
-                "  Memory: %.2f KB\n\n",
+                "%s:\n"
+                . "  Time: %.6f seconds\n"
+                . "  Memory: %.2f KB\n\n",
                 $name,
                 $result['time'],
                 $result['memory'] / 1024,

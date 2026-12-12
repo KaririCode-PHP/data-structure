@@ -16,6 +16,7 @@ namespace KaririCode\DataStructure\Tree;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class TreeNode
 {
@@ -25,8 +26,7 @@ class TreeNode
         public ?TreeNode $left = null,
         public ?TreeNode $right = null,
         public ?TreeNode $parent = null,
-    ) {
-    }
+    ) {}
 
     /**
      * Sets the left child of this node and updates the parent reference of the child node.

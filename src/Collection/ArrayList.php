@@ -6,6 +6,9 @@ namespace KaririCode\DataStructure\Collection;
 
 use KaririCode\Contract\DataStructure\Structural\Collection;
 
+/**
+ * @api
+ */
 class ArrayList implements Collection
 {
     /** @var array<int, mixed> */
@@ -87,6 +90,7 @@ class ArrayList implements Collection
     #[\Override]
     public function set(mixed $index, mixed $element): void
     {
+        /** @psalm-suppress DocblockTypeContradiction The contract documents an int index; the check still guards callers without static analysis. */
         if (! $this->isValidArrayKey($index)) {
             throw new \InvalidArgumentException('Invalid key type: ' . \gettype($index));
         }

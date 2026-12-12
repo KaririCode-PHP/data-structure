@@ -44,6 +44,16 @@
     "kariricode/contract": "^2.0"
   },
   "extra": {
+    "kariricode": {
+      "arfa": {
+        "version": "1.3",
+        "level": 1
+      },
+      "asvs": {
+        "version": "5.0",
+        "level": 1
+      }
+    },
     "branch-alias": {
       "dev-main": "1.2.x-dev"
     }
