@@ -52,7 +52,8 @@
       "asvs": {
         "version": "5.0",
         "level": 1
-      }
+      },
+      "spec": "4.6.0"
     },
     "branch-alias": {
       "dev-main": "1.2.x-dev"

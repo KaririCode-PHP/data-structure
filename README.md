@@ -18,6 +18,7 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [Installation](#installation)
 - [Usage](#usage)
 - [Limits](#limits)
+- [Conformance](#conformance)
 - [Compatibility](#compatibility)
 - [Development](#development)
 - [Security](#security)
@@ -137,6 +138,10 @@ $deque->removeLast();    // Removes "Last"
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
 - `BinaryHeap::insert()` at an index exists for the `Collection` contract and re-heapifies after it: the heap order, not the index, decides where the element ends up.
 - The collections hold `mixed`: they carry no generic types for static analysis.
+
+## Conformance
+
+This revision declares KaririCode Specification 4.6.0, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V460-COMPLIANCE](docs/quality/QD-V460-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality).
 
 ## Compatibility
 
