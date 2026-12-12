@@ -17,6 +17,7 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Compatibility](#compatibility)
 - [Development](#development)
 - [Security](#security)
 - [Contributing](#contributing)
@@ -127,6 +128,10 @@ $deque->addLast("Last");
 echo $deque->peekLast(); // Outputs: Last
 $deque->removeLast();    // Removes "Last"
 ```
+
+## Compatibility
+
+The 12 public types tagged `@api` are covered: within 1.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 1 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 
