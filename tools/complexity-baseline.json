@@ -1,1 +1,8 @@
-{"cyclomatic": {}, "nesting": {}, "parameters": {}}
+{
+    "cyclomatic": {},
+    "nesting": {},
+    "parameters": {
+        "TreeMapNode::__construct": "A red-black tree node of the public API (@api): key, value, colour and the three links are promoted public properties, and TreeMap reads and rewires them directly. A parameter object would change the constructor every caller uses (§32.3).",
+        "TreeNode::__construct": "A binary tree node of the public API (@api): key, value and the three links are promoted public properties, the shape every tree in the package builds on. A parameter object would change the constructor every caller uses (§32.3)."
+    }
+}
