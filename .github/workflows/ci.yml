@@ -62,15 +62,8 @@ jobs:
       - name: The PHP examples of the README and docs/ (§17.3)
         run: kcode --no-docker docs:examples:run
 
-      - name: cs-fixer, PHPStan, Psalm, PHPUnit
-        run: kcode quality
+      - name: Style, PHPStan max, Psalm 1, complexity, tests, mutation
+        run: composer check
 
-      - name: Security audit
-        if: always()
-        # Composer exits 1 when there is nothing to audit.
-        run: |
-          if jq -e '(.packages + ."packages-dev") | length > 0' composer.lock > /dev/null; then
-            composer audit --format=plain
-          else
-            echo "composer.lock has no packages, so there is nothing to audit."
-          fi
+      - name: Known vulnerabilities and secret scan
+        run: composer security

@@ -68,5 +68,36 @@
       "dealerdirect/phpcodesniffer-composer-installer": true
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "scripts": {
+    "test": "kcode test",
+    "phpstan": "kcode run phpstan analyse --no-progress --memory-limit=1G",
+    "psalm": "kcode run psalm --no-cache",
+    "complexity": "kcode complexity src tools/complexity-baseline.json",
+    "mutation": "kcode run infection --threads=max --no-progress --show-mutations",
+    "security": [
+      "@composer validate --strict",
+      "@composer audit --locked",
+      "@composer audit --locked --working-dir=.kcode",
+      "kcode secret:scan",
+      "kcode secret:scan --self-test"
+    ],
+    "sbom": "kcode sbom sbom.cdx.json",
+    "cs-check": "kcode cs:fix --check",
+    "cs-fix": "kcode cs:fix",
+    "check": [
+      "@cs-check",
+      "@phpstan",
+      "@psalm",
+      "@complexity",
+      "@test",
+      "@mutation"
+    ]
+  },
+  "scripts-descriptions": {
+    "check": "Every gate of Spec §29.1 kcode runs: style, PHPStan, Psalm, complexity, tests, mutation",
+    "security": "composer audit of the package and the toolchain, and the secret scan",
+    "complexity": "Cyclomatic, nesting and parameter budgets against tools/complexity-baseline.json",
+    "mutation": "Infection, MSI >= 80 (Spec §19.4)"
+  }
 }
