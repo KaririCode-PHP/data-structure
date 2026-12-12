@@ -19,5 +19,7 @@ return [
     // ── Toolchain extras (installed into .kcode/vendor/) ───────
     'tools' => [
         'mockery/mockery' => '^1.6',
+        'infection/infection' => '0.35.5',
+        'tomasvotruba/cognitive-complexity' => '1.2.0',
     ],
 ];

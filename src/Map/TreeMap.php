@@ -386,15 +386,7 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
     {
         while (null !== $parent && $node !== $this->root && $this->isBlack($node)) {
             $isLeft = $node === $parent->left;
-            $sibling = $this->siblingOf($parent, $isLeft);
-
-            if ($sibling->isRed()) {
-                $sibling->setBlack();
-                $parent->setRed();
-                $this->rotate($parent, $isLeft);
-                $sibling = $this->siblingOf($parent, $isLeft);
-            }
-
+            $sibling = $this->blackSiblingOf($parent, $isLeft);
             $near = $isLeft ? $sibling->left : $sibling->right;
             $far = $isLeft ? $sibling->right : $sibling->left;
 
@@ -406,22 +398,52 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
                 continue;
             }
 
-            if ($this->isBlack($far)) {
-                $near?->setBlack();
-                $sibling->setRed();
-                $this->rotate($sibling, ! $isLeft);
-                $sibling = $this->siblingOf($parent, $isLeft);
-                $far = $isLeft ? $sibling->right : $sibling->left;
-            }
-
-            $sibling->color = $parent->color;
-            $parent->setBlack();
-            $far?->setBlack();
-            $this->rotate($parent, $isLeft);
+            $this->rotateExtraBlackAway($parent, $sibling, $isLeft);
             $node = $this->root;
             $parent = null;
         }
         $node?->setBlack();
+    }
+
+    /**
+     * The sibling of the doubly black node, made black first: a red sibling is
+     * rotated above the parent, and the new sibling is black.
+     */
+    private function blackSiblingOf(TreeMapNode $parent, bool $isLeft): TreeMapNode
+    {
+        $sibling = $this->siblingOf($parent, $isLeft);
+
+        if ($sibling->isRed()) {
+            $sibling->setBlack();
+            $parent->setRed();
+            $this->rotate($parent, $isLeft);
+            $sibling = $this->siblingOf($parent, $isLeft);
+        }
+
+        return $sibling;
+    }
+
+    /**
+     * The terminal cases of removal: the black sibling has a red child. The far
+     * child is made red first when only the near one is, then one rotation at
+     * the parent removes the extra black.
+     */
+    private function rotateExtraBlackAway(TreeMapNode $parent, TreeMapNode $sibling, bool $isLeft): void
+    {
+        $far = $isLeft ? $sibling->right : $sibling->left;
+
+        if ($this->isBlack($far)) {
+            ($isLeft ? $sibling->left : $sibling->right)?->setBlack();
+            $sibling->setRed();
+            $this->rotate($sibling, ! $isLeft);
+            $sibling = $this->siblingOf($parent, $isLeft);
+            $far = $isLeft ? $sibling->right : $sibling->left;
+        }
+
+        $sibling->color = $parent->color;
+        $parent->setBlack();
+        $far?->setBlack();
+        $this->rotate($parent, $isLeft);
     }
 
     private function isBlack(?TreeMapNode $node): bool
