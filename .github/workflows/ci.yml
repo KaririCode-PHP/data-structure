@@ -52,6 +52,10 @@ jobs:
       - name: Generate .kcode/ and install the toolchain
         run: kcode init
 
+      - name: The configuration the KaririCode Specification asks for (§29.1)
+
+        run: kcode --no-docker spec:check
+
       - name: Algorithmic cost, the KC-PERF rules (Spec §13.3)
         run: kcode --no-docker perf:audit
 

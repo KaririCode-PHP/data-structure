@@ -18,6 +18,7 @@ use KaririCode\Contract\DataStructure\Stack;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class ArrayStack implements Stack
 {

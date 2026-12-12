@@ -17,11 +17,12 @@ namespace KaririCode\DataStructure\Tree;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class TreeMapNode
 {
-    public const RED = true;
-    public const BLACK = false;
+    public const bool RED = true;
+    public const bool BLACK = false;
 
     public function __construct(
         public mixed $key,
@@ -30,8 +31,7 @@ class TreeMapNode
         public ?TreeMapNode $left = null,
         public ?TreeMapNode $right = null,
         public ?TreeMapNode $parent = null,
-    ) {
-    }
+    ) {}
 
     public function isRed(): bool
     {

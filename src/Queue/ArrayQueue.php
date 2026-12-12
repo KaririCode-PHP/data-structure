@@ -18,6 +18,7 @@ use KaririCode\Contract\DataStructure\Queue;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class ArrayQueue extends CircularArrayQueue implements Queue
 {

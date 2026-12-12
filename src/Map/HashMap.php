@@ -22,6 +22,7 @@ use KaririCode\Contract\DataStructure\Map;
  * @implements \IteratorAggregate<int|string, mixed>
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class HashMap implements Map, IterableCollection, \IteratorAggregate
 {

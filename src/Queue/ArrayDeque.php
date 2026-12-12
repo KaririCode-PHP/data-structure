@@ -18,6 +18,7 @@ use KaririCode\Contract\DataStructure\Deque;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class ArrayDeque extends CircularArrayQueue implements Deque
 {

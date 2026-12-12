@@ -26,6 +26,7 @@ use KaririCode\DataStructure\Tree\TreeMapNode;
  * @implements \IteratorAggregate<array-key, mixed>
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class TreeMap implements Map, IterableCollection, \IteratorAggregate
 {

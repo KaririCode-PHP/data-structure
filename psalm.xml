@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- KaririCode Specification 4.6 §29.1: Psalm at error level 1, no baseline. -->
+<psalm
+    errorLevel="1"
+    phpVersion="8.4"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="false"
+    ensureOverrideAttribute="true"
+    resolveFromConfigFile="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config .kcode/vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="src"/>
+    </projectFiles>
+    <issueHandlers>
+        <!-- The collections hold values of any type by design (mixed in the
+             kariricode/contract interfaces), so moving one is a mixed assignment. -->
+        <MixedAssignment errorLevel="suppress"/>
+    </issueHandlers>
+</psalm>

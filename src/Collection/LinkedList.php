@@ -19,6 +19,7 @@ use KaririCode\DataStructure\Node;
  * @license   MIT
  *
  * @see       https://kariricode.org/
+ * @api
  */
 class LinkedList implements Collection
 {

@@ -1,0 +1,10 @@
+# KaririCode Specification 4.6 §29.1: PHPStan at the maximum level, no baseline.
+# kcode runs this config from the root (devkit.php, root_configs).
+parameters:
+    level: max
+    phpVersion: 80400
+    paths:
+        - src
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    checkMissingCallableSignature: true
