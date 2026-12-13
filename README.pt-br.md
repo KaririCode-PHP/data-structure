@@ -17,7 +17,11 @@ O **KaririCode Data Structure** é um componente que fornece uma coleção de es
 - [Requisitos](#requisitos)
 - [Instalação](#instalação)
 - [Uso](#uso)
+- [Limites](#limites)
+- [Conformidade](#conformidade)
+- [Compatibilidade](#compatibilidade)
 - [Desenvolvimento](#desenvolvimento)
+- [Documentação](#documentação)
 - [Segurança](#segurança)
 - [Contribuição](#contribuição)
 - [Histórico de mudanças](#histórico-de-mudanças)
@@ -128,6 +132,22 @@ echo $deque->peekLast(); // Saída: Último
 $deque->removeLast();    // Remove "Último"
 ```
 
+## Limites
+
+- Nenhuma coleção limita o próprio tamanho: uma coleção preenchida com entrada não confiável pode esgotar a memória ([SECURITY.md](SECURITY.md)).
+- `TreeMap`, `TreeSet` e `BinaryHeap` ordenam as chaves pela comparação do PHP: chaves de tipos diferentes se comparam como o PHP as compara.
+- As chaves de `ArrayList` são ints ou strings; qualquer outro tipo de chave é recusado em tempo de execução.
+- `BinaryHeap::insert()` com índice existe pelo contrato `Collection` e refaz o heap em seguida: a ordem do heap, não o índice, decide onde o elemento fica.
+- As coleções guardam `mixed`: não carregam tipos genéricos para a análise estática.
+
+## Conformidade
+
+Esta revisão declara a KaririCode Specification 4.6.0, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade, medido na execução de CI da revisão, é o [QD-V460-COMPLIANCE](docs/quality/QD-V460-COMPLIANCE.md).
+
+## Compatibilidade
+
+Os 12 tipos públicos marcados com `@api` estão cobertos: dentro da 1.x, uma release não remove nem renomeia um tipo, um método público, uma propriedade pública, uma constante ou um caso de enum, e não muda uma assinatura de um jeito que quebre quem a chama (KaririCode Specification 4.6 §32.3). O tipo marcado com `@internal` é implementação: outros pacotes não o usam, e ele pode mudar em qualquer release. Textos de mensagem, desempenho e formatos de cache ou serializados não fazem parte da promessa.
+
 ## Desenvolvimento
 
 Este pacote não mantém ferramentas de QA no `require-dev`. O [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) instala PHPUnit, PHPStan, Psalm, PHP-CS-Fixer e Rector em `.kcode/` (ignorado pelo git) na primeira vez que um comando precisa deles.
@@ -153,6 +173,10 @@ kcode quality --docker    # o mesmo gate dentro do container PHP do kcode
 ```
 
 Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo); rode `kcode init` depois de editá-lo. `kcode clean --all` remove `.kcode/`.
+
+## Documentação
+
+- [QD-V460-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V460-COMPLIANCE.md): os gates da Specification 4.6.0, medidos no CI.
 
 ## Segurança
 
