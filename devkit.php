@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 return [
     // kcode runs the configs committed at the root (Spec 4.6 §29.1).
+    'quality_profile' => 'kariricode',
     'root_configs' => true,
 
     // ── No src/Contract here: nothing to exclude from static analysis ──

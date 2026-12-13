@@ -74,6 +74,7 @@
     "phpstan": "kcode run phpstan analyse --no-progress --memory-limit=1G",
     "psalm": "kcode run psalm --no-cache",
     "complexity": "kcode complexity src tools/complexity-baseline.json",
+    "perf-audit": "kcode perf:audit",
     "mutation": "kcode run infection --threads=max --no-progress --show-mutations",
     "security": [
       "@composer validate --strict",
@@ -98,6 +99,7 @@
     "check": "Every gate of Spec §29.1 kcode runs: style, PHPStan, Psalm, complexity, tests, mutation",
     "security": "composer audit of the package and the toolchain, and the secret scan",
     "complexity": "Cyclomatic, nesting and parameter budgets against tools/complexity-baseline.json",
+    "perf-audit": "Spec §13.3: loops whose cost grows with the square of their array",
     "mutation": "Infection, MSI >= 80 (Spec §19.4)"
   }
 }
