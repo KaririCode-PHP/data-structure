@@ -7,6 +7,30 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-16
+
+Declares KaririCode Specification 4.6.0. Nothing in the public API is
+added, removed or renamed.
+
+### Changed
+
+- `composer.json` declares KaririCode Specification 4.6.0
+  (`extra.kariricode.spec`), and `docs/quality/QD-V460-COMPLIANCE.md`
+  records the gates it asks for.
+- Every public type carries one tier of Specification §32.3 (`@api` or
+  `@internal`); the README gains the Compatibility and Limits sections.
+- The PHP examples of the README run in CI (`kcode docs:examples:run`).
+- CI runs KaririCode Devkit 1.8.0 with the Specification 4.6 gates
+  (`spec:check`, `perf:audit`), installs kcode with a verified checksum
+  and pins every action by commit SHA.
+- The README follows the KaririCode layout, with one license line.
+- `TreeMap`'s removal fix-up and `BinaryHeap`'s sifting are split into
+  smaller private methods to meet the §13 complexity budgets; the
+  behaviour is unchanged.
+- `composer.json` declares ARFA 1.3 level 1 and ASVS 5.0 level 1, and CI
+  runs the complexity, mutation and security gates.
+- `SECURITY.md` sits at the repository root.
+
 ## [1.2.0] — 2026-11-27
 
 Fixes found when the quality gate of KaririCode Devkit first ran on this
@@ -53,5 +77,6 @@ package: PER-CS, PHPStan level 9, Psalm and PHPUnit pass now.
 - Tests: the red-black rules after 4,000 random insertions and removals,
   checked against a plain array, and a regression test for each fix above.
 
-[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/KaririCode-PHP/data-structure/releases/tag/v1.2.0
