@@ -2,8 +2,11 @@
 
 [![CI](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/data-structure/actions/workflows/ci.yml)
 [![Packagist](https://img.shields.io/packagist/v/kariricode/data-structure)](https://packagist.org/packages/kariricode/data-structure)
-[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4)](composer.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
+[![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%201-blue)](SECURITY.md)
+[![Spec](https://img.shields.io/badge/Spec-4.8.1-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.8.1)
 
 Typed lists, stacks, queues, maps, sets and heaps for PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap and more.
 
@@ -18,6 +21,8 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [Installation](#installation)
 - [Usage](#usage)
 - [Limits](#limits)
+- [Errors](#errors)
+- [Upgrading from 1.x](#upgrading-from-1x)
 - [Conformance](#conformance)
 - [Compatibility](#compatibility)
 - [Development](#development)
@@ -40,8 +45,9 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 
 ## Requirements
 
-- PHP ^8.3
+- PHP ^8.4
 - [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
+- [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^2.2.1
 
 ## Installation
 
@@ -56,7 +62,7 @@ composer require kariricode/data-structure
 ### ArrayList Example
 
 ```php
-use KaririCode\DataStructure\Collection\ArrayList;
+use KaririCode\DataStructure\Core\Collection\ArrayList;
 
 $list = new ArrayList();
 $list->add("Item 1");
@@ -67,7 +73,7 @@ echo $list->get(0); // Outputs: Item 1
 ### LinkedList Example
 
 ```php
-use KaririCode\DataStructure\Collection\LinkedList;
+use KaririCode\DataStructure\Core\Collection\LinkedList;
 
 $linkedList = new LinkedList();
 $linkedList->add("First");
@@ -78,7 +84,7 @@ $linkedList->remove("First");
 ### BinaryHeap Example
 
 ```php
-use KaririCode\DataStructure\Heap\BinaryHeap;
+use KaririCode\DataStructure\Core\Heap\BinaryHeap;
 
 $heap = new BinaryHeap();
 $heap->add(10);
@@ -90,7 +96,7 @@ echo $heap->poll(); // Outputs: 5 (min-heap by default)
 ### HashMap Example
 
 ```php
-use KaririCode\DataStructure\Map\HashMap;
+use KaririCode\DataStructure\Core\Map\HashMap;
 
 $map = new HashMap();
 $map->put("key1", "value1");
@@ -100,7 +106,7 @@ echo $map->get("key1"); // Outputs: value1
 ### TreeSet Example
 
 ```php
-use KaririCode\DataStructure\Set\TreeSet;
+use KaririCode\DataStructure\Core\Set\TreeSet;
 
 $set = new TreeSet();
 $set->add("value1");
@@ -111,7 +117,7 @@ echo $set->contains("value1"); // Outputs: true
 ### ArrayStack Example
 
 ```php
-use KaririCode\DataStructure\Stack\ArrayStack;
+use KaririCode\DataStructure\Core\Stack\ArrayStack;
 
 $stack = new ArrayStack();
 $stack->push("First");
@@ -123,7 +129,7 @@ $stack->pop();       // Removes "Second"
 ### ArrayDeque Example
 
 ```php
-use KaririCode\DataStructure\Queue\ArrayDeque;
+use KaririCode\DataStructure\Core\Queue\ArrayDeque;
 
 $deque = new ArrayDeque();
 $deque->addFirst("First");
@@ -140,42 +146,72 @@ $deque->removeLast();    // Removes "Last"
 - `BinaryHeap::insert()` at an index exists for the `Collection` contract and re-heapifies after it: the heap order, not the index, decides where the element ends up.
 - The collections hold `mixed`: they carry no generic types for static analysis.
 
+## Errors
+
+Each failure is a final class built only by its named constructors, one per
+rule, with a code of block DS 5400–5499 and a message that starts with
+`[DS_54xx]` (ADR-001). All are kariricode/contract `Configuration`
+failures: a call the calling code got wrong, or a defect of the package;
+none is a request's caller's to fix. `DataStructureException` takes every
+failure, and `$errorCode` is a `DsCode`.
+
+| Code | Class | Extends | Named constructors |
+|---|---|---|---|
+| 5400 | `InvalidCapacityException` | `\InvalidArgumentException` | `belowOne(int $capacity)` |
+| 5401 | `InvalidKeyTypeException` | `\InvalidArgumentException` | `notIntOrString(string $type)`, `notScalarOrObject(string $type)` |
+| 5402 | `IndexOutOfRangeException` | `\OutOfRangeException` | `noElementAt(int\|string $index)` |
+| 5403 | `ElementNotFoundException` | `\OutOfRangeException` | `noEqualElement()` |
+| 5404 | `RootReplacementException` | `\InvalidArgumentException` | `withoutParent()` |
+| 5470 | `BrokenInvariantException` | `\LogicException` | one per red-black invariant of `TreeMap` |
+
+A message never repeats a key, an index or a value (E-047): the index, the
+capacity and the type of a key are typed data (`$index`, `$capacity`,
+`$type`).
+
+## Upgrading from 1.x
+
+- The structures move under `Core/` (Spec §31): `KaririCode\DataStructure\Collection\` becomes `KaririCode\DataStructure\Core\Collection\`, and so on for `Heap`, `Map`, `Queue`, `Set`, `Stack` and `Tree`; `KaririCode\DataStructure\Node` becomes `KaririCode\DataStructure\Core\Collection\Node`.
+- The failures above replace bare SPL exceptions. A `catch` of `\OutOfRangeException` or `\InvalidArgumentException` keeps working; a `catch (\RuntimeException)` around `replaceWith()` catches `RootReplacementException` instead, and a `catch (\TypeError)` around a `TreeMap` key catches `InvalidKeyTypeException`.
+- `ArrayList::get()` with a key that is neither an integer nor a string throws `InvalidKeyTypeException` (5401), as `set()` already refused it; 1.x reported it as out of range.
+- `LinkedList::get()` and `set()` with a value the list does not hold throw `ElementNotFoundException` (5403); with an index it does not reach, `IndexOutOfRangeException` (5402).
+- Requires PHP 8.4.
+
 ## Conformance
 
-This revision declares KaririCode Specification 4.6.0, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V460-COMPLIANCE](docs/quality/QD-V460-COMPLIANCE.md).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md).
 
 ## Compatibility
 
-The 12 public types tagged `@api` are covered: within 1.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 20 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 
-This package keeps no QA tools in `require-dev`. [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) installs PHPUnit, PHPStan, Psalm, PHP-CS-Fixer and Rector into `.kcode/` (git-ignored) the first time a command needs them.
+This package keeps no QA tools in `require-dev`. [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) installs PHPUnit, PHPStan, Psalm, PHP-CS-Fixer, Infection and the complexity rules, at the versions `devkit.php` pins, into `.kcode/` (git-ignored) the first time a command needs them.
 
-Install `kcode` once (PHP 8.4+):
+Install `kcode` 1.9.0 once (PHP 8.4+), checking its SHA-256:
 
 ```bash
-wget https://github.com/KaririCode-PHP/devkit/releases/download/v1.3.1/kcode.phar
-chmod +x kcode.phar
-sudo mv kcode.phar /usr/local/bin/kcode
+curl -fsSLo kcode.phar https://github.com/KaririCode-PHP/devkit/releases/download/v1.9.0/kcode.phar
+curl -fsSLo kcode.phar.sha256 https://github.com/KaririCode-PHP/devkit/releases/download/v1.9.0/kcode.phar.sha256
+sha256sum -c kcode.phar.sha256 && sudo install -m 0755 kcode.phar /usr/local/bin/kcode
 ```
 
 From the repository root:
 
 ```bash
 composer install          # runtime dependencies only
-kcode init                # generate .kcode/ and install the toolchain (first run)
-kcode test                # PHPUnit (--coverage, --suite=Unit, any PHPUnit option)
-kcode analyse             # PHPStan, then Psalm
-kcode cs:fix              # apply the code style (--check reports only)
-kcode quality             # the CI gate: cs-fixer, PHPStan, Psalm, PHPUnit
-kcode quality --docker    # the same gate inside the kcode PHP container
+kcode init                # the toolchain pinned in devkit.php, into .kcode/
+composer check            # style, PHPStan, Psalm, complexity, the suites, mutation
+composer security         # validate, audit of both locks, secret scan
+composer perf-cachegrind  # the data-structure-ops lane against its baseline (Valgrind; ADR-002)
 ```
 
 Project overrides go in `devkit.php` (`kcode init --config` writes a template); run `kcode init` after editing it. `kcode clean --all` removes `.kcode/`.
 
 ## Documentation
 
+- [ADRs](docs/adr/): the decisions behind 2.0.0, one class per failure and the structures lane.
+- [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): the gates of Specification 4.8.1, measured in CI.
 - [QD-V460-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V460-COMPLIANCE.md): the gates of Specification 4.6.0, measured in CI.
 
 ## Security
