@@ -17,10 +17,24 @@ return [
     // ── No src/Contract here: nothing to exclude from static analysis ──
     'exclude_dirs' => [],
 
-    // ── Toolchain extras (installed into .kcode/vendor/) ───────
+    // ── The toolchain, at exact versions (§32) ───────────────────────
     'tools' => [
-        'mockery/mockery' => '^1.6',
+        'phpunit' => '11.5.56',
+        'phpstan' => '2.3.7',
+        'psalm' => '6.19.1',
+        'php-cs-fixer' => '3.95.27',
         'infection/infection' => '0.35.5',
         'tomasvotruba/cognitive-complexity' => '1.2.0',
+    ],
+
+    // Spec §13.4 (E-078): the instructions of the structures lane, in both
+    // modes, within 1% of tools/quality/devkit-instructions.json (ADR-002).
+    'performance' => [
+        'benchmarks' => [
+            'data-structure-ops' => ['script' => 'tools/quality/lane-structures.php'],
+        ],
+        'modes' => ['opcache', 'jit'],
+        'tolerance' => 0.01,
+        'instruction_baseline' => 'tools/quality/devkit-instructions.json',
     ],
 ];

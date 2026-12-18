@@ -7,6 +7,58 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-18
+
+Conformance with KaririCode Specification 4.8.1: the structures move to the
+project structure of §31, each failure has its own final class with a code
+of block DS 5400–5499 (ADR-001), and an instruction lane keeps the work of
+the structures (ADR-002). The structures behave as before, apart from the
+failures below. The README's "Upgrading from 1.x" lists every change.
+
+### Changed
+
+- **Breaking:** only the roles of §31 stay at the top of `src/`: the
+  structures move under `Core/` (`KaririCode\DataStructure\Collection\`
+  becomes `KaririCode\DataStructure\Core\Collection\`, and so on), and
+  `Node` moves to `Core\Collection\`. The tests mirror the new folders.
+- **Breaking:** one final class per code (§8.4, E-073, E-074; ADR-001):
+  `InvalidCapacityException` (5400), `InvalidKeyTypeException` (5401),
+  `IndexOutOfRangeException` (5402), `ElementNotFoundException` (5403),
+  `RootReplacementException` (5404) and `BrokenInvariantException` (5470),
+  built by ten named constructors, one per rule, replace the bare SPL
+  exceptions. Each keeps the SPL type of its 1.x failure where one fits,
+  so a `catch` of `\OutOfRangeException`, `\InvalidArgumentException` or
+  `\LogicException` keeps working; `DataStructureException` takes every
+  failure.
+- **Breaking:** a root node asked to replace itself fails as
+  `RootReplacementException` (was `\RuntimeException`), and a `TreeMap` key
+  that is not an array key as `InvalidKeyTypeException` (was `\TypeError`).
+- **Breaking:** `ArrayList::get()` with a key that is neither an integer
+  nor a string fails as `InvalidKeyTypeException`, as `set()` did; a value a
+  `LinkedList` does not hold fails as `ElementNotFoundException`, apart
+  from an index it does not reach.
+- Messages no longer repeat a key, an index or a value (E-047); the index,
+  the capacity and the type of a key are typed data.
+- **Breaking:** requires PHP 8.4; requires kariricode/exception ^2.2.1.
+- Tests carry `#[Test]` and no `test` prefix, named by behaviour (§19.8).
+- `devkit.php` pins the toolchain at exact versions (§32).
+- Declares KaririCode Specification 4.8.1; the toolchain is kcode 1.9.0.
+
+### Added
+
+- An instruction lane (§13.4, E-078; ADR-002): `data-structure-ops` runs
+  the common operations of six structures over 256 keys, in the `opcache`
+  and `jit` modes, through `composer perf-cachegrind`.
+- `tests/Conformance/ExceptionShapeTest.php` and `TestNamesTest.php` keep
+  the exceptions to §8.4 and the test names to §19.8 on every run;
+  `tests/Unit/Exception/NamedConstructorsTest.php` checks the code, the
+  family, the message and the data of every named constructor.
+
+### Removed
+
+- The scratch B-tree scripts and the ad-hoc iterator benchmark that sat in
+  `tests/`: they were not tests, and the lane measures the structures now.
+
 ## [1.2.1] — 2026-12-16
 
 Declares KaririCode Specification 4.6.0. Nothing in the public API is

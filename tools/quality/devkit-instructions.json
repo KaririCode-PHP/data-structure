@@ -1,0 +1,14 @@
+{
+    "schema_version": "1.0",
+    "php_version": "8.4.28",
+    "lanes": {
+        "data-structure-ops/jit": {
+            "instructions": 13096303,
+            "ratio": null
+        },
+        "data-structure-ops/opcache": {
+            "instructions": 12963970,
+            "ratio": null
+        }
+    }
+}
