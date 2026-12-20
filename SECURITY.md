@@ -1,5 +1,20 @@
 # Security Policy
 
+## Policy boundaries
+
+This policy covers official KaririCode releases and this repository's
+published material. An upstream flaw is in scope even if first found in a
+downstream application. Use synthetic data in reports; do not send credentials,
+customer data, or production dumps.
+
+Application teams review their integrations and operate their own deployments.
+This policy does not offer incident response for third-party systems, a fixed
+service level, or any additional warranty. It does not change the applicable
+license, separate written agreements, or rights and obligations under
+applicable law. This policy is not permission to test any system.
+
+Email [security@kariricode.org](mailto:security@kariricode.org) to report privately.
+
 Report a vulnerability privately through
 [GitHub security advisories](https://github.com/KaririCode-PHP/data-structure/security/advisories/new),
 not in a public issue. Include the affected version, a description and, if
