@@ -188,11 +188,11 @@ The 20 public types tagged `@api` are covered: within 2.x, a release does not re
 
 This package keeps no QA tools in `require-dev`. [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) installs PHPUnit, PHPStan, Psalm, PHP-CS-Fixer, Infection and the complexity rules, at the versions `devkit.php` pins, into `.kcode/` (git-ignored) the first time a command needs them.
 
-Install `kcode` 1.9.0 once (PHP 8.4+), checking its SHA-256:
+Install `kcode` 1.14.0 once (PHP 8.4+), checking its SHA-256:
 
 ```bash
-curl -fsSLo kcode.phar https://github.com/KaririCode-PHP/devkit/releases/download/v1.9.0/kcode.phar
-curl -fsSLo kcode.phar.sha256 https://github.com/KaririCode-PHP/devkit/releases/download/v1.9.0/kcode.phar.sha256
+curl -fsSLo kcode.phar https://github.com/KaririCode-PHP/devkit/releases/download/v1.14.0/kcode.phar
+curl -fsSLo kcode.phar.sha256 https://github.com/KaririCode-PHP/devkit/releases/download/v1.14.0/kcode.phar.sha256
 sha256sum -c kcode.phar.sha256 && sudo install -m 0755 kcode.phar /usr/local/bin/kcode
 ```
 

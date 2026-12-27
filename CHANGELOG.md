@@ -6,6 +6,9 @@ follows [Semantic Versioning](https://semver.org/). Releases before 1.2.0 are
 described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-structure/releases).
 
 ## [Unreleased]
+### Changed
+
+- Adopt the admitted KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
 
 ## [2.0.0] — 2026-12-18
 
