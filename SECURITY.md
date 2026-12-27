@@ -67,3 +67,24 @@ The runtime uses the KaririCode Contract and Exception packages. The
 `composer.lock` and `devkit.lock` files pin the dependency graph. Both are
 audited by the security gate; `composer sbom` writes its CycloneDX inventory.
 Releases use signed tags (§32.2).
+
+## Risk-based remediation targets
+
+For official supported releases, the maintainer applies these verified
+severity-based targets (ASVS 5.0 V15.1.1). The targets are calendar days
+from confirmed severity:
+
+| Priority | Triage and remediation target |
+|---|---|
+| Critical or actively exploited | Immediate triage; remediation within 7 days |
+| High | Within 30 days |
+| Medium | Within 90 days |
+| Low | Within 180 days |
+
+Specification §24.6 remains binding, including acknowledgement, confidential
+handling, impact assessment, regression testing and coordinated disclosure.
+Where another approved policy imposes a stricter deadline, that deadline
+applies. A maintainer-approved exception must document the mitigating
+controls, reason, responsible owner and an expiry date; an expired exception
+requires renewed assessment. The target is a risk-based remediation
+objective, not a guarantee or a waiver of a failing security gate.
