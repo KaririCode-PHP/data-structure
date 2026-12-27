@@ -6,6 +6,7 @@ namespace KaririCode\DataStructure\Tests;
 
 use KaririCode\Contract\DataStructure\Behavioral\Comparable;
 use KaririCode\DataStructure\Core\Heap\BinaryHeap;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -147,6 +148,7 @@ final class BinaryHeapTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function insertKeepsTheOrderAndRefusesAnIndexOutOfRange(): void
     {
         $heap = new BinaryHeap();

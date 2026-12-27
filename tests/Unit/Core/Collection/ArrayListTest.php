@@ -8,6 +8,7 @@ use KaririCode\DataStructure\Core\Collection\ArrayList;
 use KaririCode\DataStructure\Exception\DsCode;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -99,6 +100,7 @@ final class ArrayListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function getElementByIndexThrowsExceptionForInvalidIndex(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -113,6 +115,7 @@ final class ArrayListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function setElementByIndexThrowsExceptionForInvalidIndex(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -195,6 +198,7 @@ final class ArrayListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsAccessThrowsException(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -205,6 +209,7 @@ final class ArrayListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsSetThrowsException(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -215,6 +220,7 @@ final class ArrayListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsRemoveReturnsFalse(): void
     {
         $list = new ArrayList();

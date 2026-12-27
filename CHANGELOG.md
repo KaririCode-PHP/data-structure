@@ -5,10 +5,22 @@ All notable changes to this package are documented here. The format follows
 follows [Semantic Versioning](https://semver.org/). Releases before 1.2.0 are
 described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-structure/releases).
 
-## [Unreleased]
+## [2.0.2] — Unreleased
+
+### Security
+
+- Execute the existing fault-injection and rejection controls as the explicit
+  `fail-closed` security group in the Composer security gate.
 ### Changed
 
 - Adopt the admitted KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+
+## [2.0.1] — 2026-12-20
+
+### Changed
+
+- Clarify private security reporting and support boundaries (PR #27).
+  Documentation only; no runtime changes.
 
 ## [2.0.0] — 2026-12-18
 

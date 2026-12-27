@@ -7,6 +7,7 @@ namespace KaririCode\DataStructure\Tests\Unit\Core\Map;
 use KaririCode\DataStructure\Core\Map\TreeMap;
 use KaririCode\DataStructure\Core\Tree\TreeMapNode;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -357,6 +358,7 @@ final class TreeMapTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function getItemsRejectsAKeyThatCannotBeAnArrayKey(): void
     {
         $this->treeMap->put(new \stdClass(), 'object');
