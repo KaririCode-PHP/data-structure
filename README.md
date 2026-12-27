@@ -59,16 +59,28 @@ composer require kariricode/data-structure
 
 ## Usage
 
-### ArrayList Example
+### ArrayList: preserve order in an in-memory batch
+
+After installing the package, save the entire example as `batch.php` in the Composer project root. Run `php -d zend.assertions=1 -d assert.exception=1 batch.php`. It stores two order identifiers in insertion order; no database or other service is involved.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use KaririCode\DataStructure\Core\Collection\ArrayList;
 
-$list = new ArrayList();
-$list->add("Item 1");
-$list->add("Item 2");
-echo $list->get(0); // Outputs: Item 1
+require_once 'vendor/autoload.php';
+
+$orders = new ArrayList();
+$orders->add('order-42');
+$orders->add('order-43');
+assert($orders->get(0) === 'order-42');
+assert($orders->get(1) === 'order-43');
+echo $orders->get(0) . PHP_EOL;
 ```
+
+The expected output is `order-42`. The remaining examples use the same Composer autoloader; each demonstrates a different access pattern.
 
 ### LinkedList Example
 
@@ -79,6 +91,7 @@ $linkedList = new LinkedList();
 $linkedList->add("First");
 $linkedList->add("Second");
 $linkedList->remove("First");
+assert($linkedList->get(0) === "Second");
 ```
 
 ### BinaryHeap Example
@@ -90,7 +103,7 @@ $heap = new BinaryHeap();
 $heap->add(10);
 $heap->add(5);
 $heap->add(20);
-echo $heap->poll(); // Outputs: 5 (min-heap by default)
+assert($heap->poll() === 5); // min-heap by default
 ```
 
 ### HashMap Example
@@ -100,7 +113,7 @@ use KaririCode\DataStructure\Core\Map\HashMap;
 
 $map = new HashMap();
 $map->put("key1", "value1");
-echo $map->get("key1"); // Outputs: value1
+assert($map->get("key1") === "value1");
 ```
 
 ### TreeSet Example
@@ -111,7 +124,7 @@ use KaririCode\DataStructure\Core\Set\TreeSet;
 $set = new TreeSet();
 $set->add("value1");
 $set->add("value2");
-echo $set->contains("value1"); // Outputs: true
+assert($set->contains("value1"));
 ```
 
 ### ArrayStack Example
@@ -122,8 +135,9 @@ use KaririCode\DataStructure\Core\Stack\ArrayStack;
 $stack = new ArrayStack();
 $stack->push("First");
 $stack->push("Second");
-echo $stack->peek(); // Outputs: Second
-$stack->pop();       // Removes "Second"
+assert($stack->peek() === "Second");
+assert($stack->pop() === "Second");
+assert($stack->peek() === "First");
 ```
 
 ### ArrayDeque Example
@@ -134,8 +148,9 @@ use KaririCode\DataStructure\Core\Queue\ArrayDeque;
 $deque = new ArrayDeque();
 $deque->addFirst("First");
 $deque->addLast("Last");
-echo $deque->peekLast(); // Outputs: Last
-$deque->removeLast();    // Removes "Last"
+assert($deque->peekLast() === "Last");
+assert($deque->removeLast() === "Last");
+assert($deque->peekLast() === "First");
 ```
 
 ## Limits
@@ -178,11 +193,11 @@ capacity and the type of a key are typed data (`$index`, `$capacity`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). The historical [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md) records measurements of version 2.0.0 on the identified CI revision. It is not a fresh admission result for a subsequent revision. The ASVS requirements are mapped in [SECURITY.md](SECURITY.md).
 
 ## Compatibility
 
-The 20 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 20 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 
