@@ -7,16 +7,26 @@ namespace KaririCode\DataStructure\Core\Tree;
 use KaririCode\DataStructure\Exception\RootReplacementException;
 
 /**
- * TreeNode class.
+ * Links a key and value into a binary-tree topology.
  *
- * This class represents a generic node in a binary tree, which can be used for various tree structures.
- * Each node contains a key, a value, and references to its left and right child nodes, as well as an optional parent node.
+ * Preconditions: Construct nodes with consistent links; callers maintain acyclicity and detach previous links when necessary. Replacement requires a parent.
+ * Thread-safety: Mutable links; callers synchronize access and writes.
+ *
+ * Side effects: Child assignment, detachment and replacement can modify related nodes; no I/O.
+ *
+ * Example:
+ * ```php
+ * $parent = new \KaririCode\DataStructure\Core\Tree\TreeNode(2, 'parent');
+ * $child = new \KaririCode\DataStructure\Core\Tree\TreeNode(1, 'child');
+ * $parent->setLeft($child);
+ * assert($child->parent === $parent && $parent->left === $child);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Data Structures
- *
  * @author    Walmir Silva
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

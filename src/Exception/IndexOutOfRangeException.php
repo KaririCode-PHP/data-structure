@@ -32,7 +32,10 @@ use KaririCode\Exception\CarriesErrorCode;
  *
  * Example:
  *
- *     (new ArrayList())->get(3);   // IndexOutOfRangeException DS_5402
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\IndexOutOfRangeException::noElementAt(3);
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::IndexOutOfRange);
+ * ```
  *
  * References: ADR-001; KaririCode Specification 4.8.1 §8.4; ADR-001.
  *

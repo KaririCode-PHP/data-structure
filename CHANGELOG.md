@@ -7,6 +7,60 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-28
+
+### Fixed
+
+- A cloned `TreeMap` or `TreeSet` is independent of the original. Before, both
+  shared their nodes, and a write to one changed the other or lost its entries.
+  A subclass that declares its own `__clone()` must make it public and call the
+  one of its parent.
+- `HashMap` keeps a key object alive while its entry exists, so a new object no
+  longer finds the entry of a key that was freed. `serialize()` of a map now
+  writes its key objects too, and fails when one cannot be serialized.
+- `BinaryHeap::insert()` keeps the element that already held the index, so the
+  heap grows by one, and loses none when a `compareTo()` throws. Before, the new
+  element replaced it.
+
+### Security
+
+- Record the maintainer-approved risk-based vulnerability remediation targets (ASVS 5.0 V15.1.1).
+
+- Execute the existing fault-injection and rejection controls as the explicit
+  `fail-closed` security group in the Composer security gate.
+
+### Changed
+
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends.
+  Exception 3.0 changes no class, family, code or message of the exceptions of this package. Only code that
+  uses `InvalidCodeBlockException`, `InvalidErrorCodeTableException` or `InvalidFailureException` of
+  `kariricode/exception` may have to change: 3.0 replaces the last two by six classes, and every one is
+  built by a named constructor. See its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
+- Adopt KaririCode DevKit 1.15.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+- `dev-main` is an alias of `2.x-dev`, so it satisfies `^2.0`. It said `1.2.x-dev`.
+- Complete the public-type reference documentation and executable examples;
+  clarify collection costs, ordering, key lifetime and caller-managed limits.
+- `composer test-conformance` checks the rules of the Specification that apply
+  to this package. The classes that are not `final` and the public links of the
+  nodes are listed there until the next major release.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
+
+### Documentation
+
+- The README, in English and Portuguese, now opens with what the library is
+  for, its use cases and its feature families (Specification 4.11.0 §17.2,
+  E-101).
+
+## [2.0.1] — 2026-12-20
+
+### Changed
+
+- Clarify private security reporting and support boundaries (PR #27).
+  Documentation only; no runtime changes.
+
 ## [2.0.0] — 2026-12-18
 
 Conformance with KaririCode Specification 4.8.1: the structures move to the
@@ -129,6 +183,9 @@ package: PER-CS, PHPStan level 9, Psalm and PHPUnit pass now.
 - Tests: the red-black rules after 4,000 random insertions and removals,
   checked against a plain array, and a regression test for each fix above.
 
-[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.1...v2.1.0
+[2.0.1]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/KaririCode-PHP/data-structure/releases/tag/v1.2.0

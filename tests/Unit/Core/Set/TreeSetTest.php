@@ -208,4 +208,36 @@ final class TreeSetTest extends TestCase
         $this->assertSame([2], $this->set->intersection(other: $other)->getItems());
         $this->assertSame([1], $this->set->difference(other: $other)->getItems());
     }
+
+    // A permission granted on a copy must not reach the set it was copied from.
+    #[Test]
+    public function aCloneAndItsOriginalAreIndependent(): void
+    {
+        foreach ([1, 2, 3] as $element) {
+            $this->set->add($element);
+        }
+
+        $clone = clone $this->set;
+        $clone->add(4);
+        $clone->remove(1);
+        $this->set->add(5);
+        $this->set->remove(2);
+
+        $this->assertSame([2, 3, 4], $clone->getItems());
+        $this->assertSame([1, 3, 5], $this->set->getItems());
+
+        $clone->clear();
+        $this->assertSame([1, 3, 5], $this->set->getItems());
+        $this->assertSame(3, $this->set->size());
+    }
+
+    #[Test]
+    public function anEmptySetClones(): void
+    {
+        $clone = clone $this->set;
+        $clone->add(1);
+
+        $this->assertSame([1], $clone->getItems());
+        $this->assertSame([], $this->set->getItems());
+    }
 }

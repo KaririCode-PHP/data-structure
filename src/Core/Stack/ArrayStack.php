@@ -7,16 +7,27 @@ namespace KaririCode\DataStructure\Core\Stack;
 use KaririCode\Contract\DataStructure\Stack;
 
 /**
- * ArrayStack implementation.
+ * Keeps the most recently inserted value available first.
  *
- * This class implements a stack using a dynamic array.
- * It provides O(1) time complexity for push, pop, and peek operations.
+ * Preconditions: Null denotes an empty pop or peek; use isEmpty() to distinguish a stored null. Bound growth at the application boundary.
+ * Thread-safety: Mutable instance; callers synchronize access.
+ *
+ * Side effects: Push, pop and clear change the stack. Reading items allocates a top-first list; no I/O.
+ *
+ * Example:
+ * ```php
+ * $stack = new \KaririCode\DataStructure\Core\Stack\ArrayStack();
+ * $stack->push('first');
+ * $stack->push('last');
+ * assert($stack->pop() === 'last');
+ * assert($stack->peek() === 'first');
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Stacks
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

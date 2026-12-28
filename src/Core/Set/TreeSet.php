@@ -8,18 +8,28 @@ use KaririCode\Contract\DataStructure\Set;
 use KaririCode\DataStructure\Core\Map\TreeMap;
 
 /**
- * TreeSet implementation.
+ * Keeps unique sorted values and supports set operations without changing either operand.
  *
- * This class implements a set using a TreeMap to store elements. It provides O(log n) time complexity
- * for add, remove, and contains operations.
+ * Preconditions: Values use the stable PHP ordering of TreeMap; mixed types may compare as equivalent. The inputs must remain within caller-controlled resource limits.
+ * Thread-safety: Mutable instance; callers synchronize writes and access.
+ *
+ * Side effects: Add, remove and clear mutate the set. A clone is independent of the original; elements that are objects stay the same objects. Union, intersection and difference allocate a new set; no I/O.
+ *
+ * Example:
+ * ```php
+ * $set = new \KaririCode\DataStructure\Core\Set\TreeSet();
+ * $set->add(2);
+ * $set->add(1);
+ * $set->add(1);
+ * assert($set->getItems() === [1, 2]);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Sets
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
- *
  * @implements \IteratorAggregate<int, mixed>
  * @implements Set<mixed>
  * @api
@@ -31,6 +41,14 @@ class TreeSet implements Set, \IteratorAggregate
     public function __construct()
     {
         $this->map = new TreeMap();
+    }
+
+    /**
+     * Copies the map, so that a write to the clone leaves the original as it was.
+     */
+    public function __clone()
+    {
+        $this->map = clone $this->map;
     }
 
     #[\Override]

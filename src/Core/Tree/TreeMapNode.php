@@ -7,17 +7,27 @@ namespace KaririCode\DataStructure\Core\Tree;
 use KaririCode\DataStructure\Exception\RootReplacementException;
 
 /**
- * TreeMapNode class.
+ * Stores a mapping and the links and colour used in a red-black tree.
  *
- * This class represents a node in a Red-Black Tree used by TreeMap.
- * Each node contains a key, a value, a color (red or black), and references
- * to its left, right, and parent nodes.
+ * Preconditions: Maintain consistent parent/child links, acyclicity and valid red-black colouring; the node does not balance or validate an arbitrary tree. Replacement requires a parent.
+ * Thread-safety: Mutable links and colour; synchronize access and writes.
+ *
+ * Side effects: Link and colour operations change this node and may change parent or child references; no I/O.
+ *
+ * Example:
+ * ```php
+ * $parent = new \KaririCode\DataStructure\Core\Tree\TreeMapNode(2, 'parent');
+ * $child = new \KaririCode\DataStructure\Core\Tree\TreeMapNode(1, 'child');
+ * $parent->setBlack();
+ * $parent->setLeft($child);
+ * assert($parent->isBlack() && $child->parent === $parent);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Data Structures
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

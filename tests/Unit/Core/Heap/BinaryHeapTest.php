@@ -6,6 +6,7 @@ namespace KaririCode\DataStructure\Tests;
 
 use KaririCode\Contract\DataStructure\Behavioral\Comparable;
 use KaririCode\DataStructure\Core\Heap\BinaryHeap;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -147,6 +148,7 @@ final class BinaryHeapTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function insertKeepsTheOrderAndRefusesAnIndexOutOfRange(): void
     {
         $heap = new BinaryHeap();
@@ -159,6 +161,75 @@ final class BinaryHeapTest extends TestCase
 
         $this->expectException(\OutOfRangeException::class);
         $heap->insert(-1, 4);
+    }
+
+    // insert() adds, at any index the heap holds and at its end: nothing is replaced.
+    #[Test]
+    public function insertKeepsEveryElementAtAnyIndex(): void
+    {
+        $elements = [10, 20, 30, 40, 50, 60, 70];
+
+        foreach (['min', 'max'] as $type) {
+            foreach (range(0, \count($elements)) as $index) {
+                foreach ([5, 35, 75] as $inserted) {
+                    $heap = new BinaryHeap($type);
+                    foreach ($elements as $element) {
+                        $heap->add($element);
+                    }
+
+                    $heap->insert($index, $inserted);
+
+                    $expected = [...$elements, $inserted];
+                    'min' === $type ? sort($expected) : rsort($expected);
+                    $this->assertSame(\count($expected), $heap->size());
+                    $this->assertSame($expected, $this->pollAll($heap), "insert($index, $inserted) into a $type-heap");
+                }
+            }
+        }
+    }
+
+    #[Test]
+    public function insertKeepsANullElementItDisplaces(): void
+    {
+        $heap = new BinaryHeap();
+        $heap->add(null);
+
+        $heap->insert(0, 5);
+
+        $this->assertSame(2, $heap->size());
+        $this->assertSame([null, 5], $this->pollAll($heap));
+    }
+
+    #[Test]
+    public function insertLosesNoElementWhenAComparisonFails(): void
+    {
+        foreach (range(0, 3) as $index) {
+            $fails = false;
+            $elements = [];
+            foreach ([1, 2, 3, 9] as $number) {
+                $elements[$number] = $this->createStub(Comparable::class);
+                $elements[$number]->method('compareTo')->willReturnCallback(
+                    static function (mixed $other) use (&$fails, &$elements, $number): int {
+                        return $fails ? throw new \DomainException('no order') : $number <=> array_search($other, $elements, true);
+                    },
+                );
+            }
+            $heap = new BinaryHeap();
+            $heap->add($elements[1]);
+            $heap->add($elements[2]);
+            $heap->add($elements[3]);
+
+            $fails = true;
+
+            try {
+                $heap->insert($index, $elements[9]);
+                $this->fail('the comparison fails');
+            } catch (\DomainException) {
+                $fails = false;
+            }
+
+            $this->assertSame(array_values($elements), $this->pollAll($heap), "insert($index)");
+        }
     }
 
     #[Test]
@@ -241,5 +312,18 @@ final class BinaryHeapTest extends TestCase
 
         $this->assertTrue($result1);
         $this->assertFalse($result2);
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private function pollAll(BinaryHeap $heap): array
+    {
+        $elements = [];
+        while (! $heap->isEmpty()) {
+            $elements[] = $heap->poll();
+        }
+
+        return $elements;
     }
 }

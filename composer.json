@@ -1,6 +1,6 @@
 {
   "name": "kariricode/data-structure",
-  "description": "The KaririCode DataStructure component offers advanced PHP data structures, including lists, stacks, queues, maps, and sets. It features efficient, strongly-typed, object-oriented implementations like ArrayList, LinkedList, BinaryHeap, and TreeMap.",
+  "description": "The KaririCode DataStructure component offers advanced PHP data structures, including lists, stacks, queues, maps, and sets. It features object-oriented implementations like ArrayList, LinkedList, BinaryHeap, and TreeMap.",
   "keywords": [
     "data structures",
     "php",
@@ -17,7 +17,6 @@
     "dynamic array",
     "kariricode",
     "oop",
-    "strong typing",
     "algorithms"
   ],
   "homepage": "https://kariricode.org/",
@@ -42,7 +41,7 @@
   "require": {
     "php": "^8.4",
     "kariricode/contract": "^2.0",
-        "kariricode/exception": "^2.2.1"
+        "kariricode/exception": "^3.0"
   },
   "extra": {
     "kariricode": {
@@ -54,10 +53,10 @@
         "version": "5.0",
         "level": 1
       },
-      "spec": "4.8.1"
+      "spec": "4.11.0"
     },
     "branch-alias": {
-      "dev-main": "1.2.x-dev"
+      "dev-main": "2.x-dev"
     }
   },
   "support": {
@@ -72,6 +71,7 @@
   "minimum-stability": "stable",
   "scripts": {
     "test": "kcode test",
+    "test-conformance": "kcode test --testsuite=conformance",
     "phpstan": "kcode run phpstan analyse --no-progress --memory-limit=1G",
     "psalm": "kcode run psalm --no-cache",
     "complexity": "kcode complexity src tools/complexity-baseline.json",
@@ -86,7 +86,8 @@
       "@composer audit --locked",
       "@composer audit --locked --working-dir=.kcode",
       "kcode secret:scan",
-      "kcode secret:scan --self-test"
+      "kcode secret:scan --self-test",
+      "kcode test --group=fail-closed"
     ],
     "sbom": "kcode sbom sbom.cdx.json",
     "cs-check": "kcode cs:fix --check",
@@ -102,6 +103,7 @@
   },
   "scripts-descriptions": {
     "check": "Every gate of Spec §29.1 kcode runs: style, PHPStan, Psalm, complexity, tests, mutation",
+    "test-conformance": "Spec §29.2: the rules of the Specification, read from src/ and composer.json (composer test runs them too)",
     "security": "composer audit of the package and the toolchain, and the secret scan",
     "complexity": "Cyclomatic, nesting and parameter budgets against tools/complexity-baseline.json",
     "perf-audit": "Spec §13.3: loops whose cost grows with the square of their array",

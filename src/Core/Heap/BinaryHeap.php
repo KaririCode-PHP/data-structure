@@ -10,16 +10,26 @@ use KaririCode\Contract\DataStructure\Heap;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 
 /**
- * BinaryHeap implementation.
+ * Selects the next minimum or maximum value from an in-memory priority heap.
  *
- * This class implements a binary heap (min-heap or max-heap) using a dynamic array.
- * It provides O(log n) time complexity for add, poll, and remove operations, and O(1) for peek and isEmpty operations.
+ * Preconditions: Pass 'min' or 'max' as the heap type and mutually comparable values. Comparable objects supply comparison through compareTo(). insert() takes an index from 0 to size(), but the heap order decides where the element ends up. Arbitrary value removal first searches the heap. Bound collection growth before insertion.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Insertion, removal and polling reorder heap storage; no I/O other than effects of comparison code owned by the caller.
+ *
+ * Example:
+ * ```php
+ * $heap = new \KaririCode\DataStructure\Core\Heap\BinaryHeap('min');
+ * $heap->add(10);
+ * $heap->add(3);
+ * assert($heap->poll() === 3);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Heaps
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */
@@ -46,14 +56,14 @@ class BinaryHeap implements Heap, Countable
     #[\Override]
     public function insert(int $index, mixed $element): void
     {
-        // Inserting at a specific index is not typical for a binary heap
-        // but we'll implement it to satisfy the interface
         if ($index < 0 || $index > $this->size()) {
             throw IndexOutOfRangeException::noElementAt($index);
         }
-        $this->heap[$index] = $element;
-        $this->heapifyUp($index);
-        $this->heapifyDown($index);
+
+        // The Heap contract asks for an index, but the heap order decides the
+        // place. The element goes to the end first, so no other one is displaced.
+        $this->heap[] = $element;
+        $this->heapifyUp();
     }
 
     #[\Override]

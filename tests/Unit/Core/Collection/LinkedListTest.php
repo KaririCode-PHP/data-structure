@@ -7,6 +7,7 @@ namespace KaririCode\DataStructure\Tests\Unit\Core\Collection;
 use KaririCode\DataStructure\Core\Collection\LinkedList;
 use KaririCode\DataStructure\Exception\ElementNotFoundException;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -98,6 +99,7 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function getElementByIndexThrowsExceptionForInvalidIndex(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -112,6 +114,7 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function setElementByIndexThrowsExceptionForInvalidIndex(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -194,6 +197,7 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsAccessThrowsException(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -204,6 +208,7 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsSetThrowsException(): void
     {
         $this->expectException(\OutOfRangeException::class);
@@ -214,6 +219,7 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function outOfBoundsRemoveReturnsFalse(): void
     {
         $list = new LinkedList();

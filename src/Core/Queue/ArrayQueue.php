@@ -7,16 +7,26 @@ namespace KaririCode\DataStructure\Core\Queue;
 use KaririCode\Contract\DataStructure\Queue;
 
 /**
- * ArrayQueue implementation.
+ * Keeps pending work in first-in, first-out order using circular storage.
  *
- * This class implements a simple queue using a circular array.
- * It provides amortized O(1) time complexity for enqueue and dequeue operations.
+ * Preconditions: Initial capacity must be positive. Null denotes an empty removal or peek; use isEmpty() to distinguish a stored null. Bound growth at the application boundary.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Enqueue and dequeue change queue boundaries; growth allocates a larger buffer. No I/O.
+ *
+ * Example:
+ * ```php
+ * $queue = new \KaririCode\DataStructure\Core\Queue\ArrayQueue(2);
+ * $queue->enqueue('first');
+ * $queue->enqueue('second');
+ * assert($queue->dequeue() === 'first');
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Queues
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */
