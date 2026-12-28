@@ -97,7 +97,7 @@ kariricode/cache.
 
 - PHP ^8.4
 - [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
-- [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^2.2.1
+- [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^3.0
 
 ## Instalação
 
@@ -341,8 +341,8 @@ Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo);
 ## Documentação
 
 - [ADRs](docs/adr/): as decisões da 2.0.0, uma classe por falha e a lane das estruturas.
-- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.0.2](docs/quality/QD-V4110-COMPLIANCE.md): os gates desta versão.
-- [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates de um candidato anterior da 2.0.2.
+- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): os gates desta versão.
+- [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates de um candidato anterior da 2.1.0.
 - [Baseline do DevKit 1.14.0](docs/quality/DEVKIT-1140-BASELINE.md): as medições feitas quando as verificações de complexidade cognitiva mudaram.
 - [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): os gates da Specification 4.8.1, medidos no CI.
 - [QD-V460-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V460-COMPLIANCE.md): os gates da Specification 4.6.0, medidos no CI.

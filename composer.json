@@ -41,7 +41,7 @@
   "require": {
     "php": "^8.4",
     "kariricode/contract": "^2.0",
-        "kariricode/exception": "^2.2.1"
+        "kariricode/exception": "^3.0"
   },
   "extra": {
     "kariricode": {

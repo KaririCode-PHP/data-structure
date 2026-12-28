@@ -7,7 +7,7 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
-## [2.0.2] — 2026-12-28
+## [2.1.0] — 2026-12-28
 
 ### Fixed
 
@@ -31,6 +31,10 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ### Changed
 
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends. The
+  exceptions of this package keep their classes, families, codes and messages. Only code that builds
+  one of the seven concrete exceptions of `kariricode/exception` itself has to change: see its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
 - Adopt KaririCode DevKit 1.15.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
 - `dev-main` is an alias of `2.x-dev`, so it satisfies `^2.0`. It said `1.2.x-dev`.
 - Complete the public-type reference documentation and executable examples;
@@ -177,8 +181,8 @@ package: PER-CS, PHPStan level 9, Psalm and PHPUnit pass now.
 - Tests: the red-black rules after 4,000 random insertions and removals,
   checked against a plain array, and a regression test for each fix above.
 
-[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.2...HEAD
-[2.0.2]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.1...v2.0.2
+[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.0...v1.2.1
