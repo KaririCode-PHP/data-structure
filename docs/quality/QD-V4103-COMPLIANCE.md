@@ -1,6 +1,6 @@
 # QD-V4103-COMPLIANCE: kariricode/data-structure
 
-**Status: INCOMPLETE — not admitted.** Release candidate 2.1.0, review on
+**Status: INCOMPLETE — not admitted.** Release candidate 2.0.2 (released as 2.1.0), review on
 2026-12-27. Measured revision: `3ab0dc8098c254e3cfae6f0c477656dc24f24071`
 ([PR #28](https://github.com/KaririCode-PHP/data-structure/pull/28),
 [CI 52111000792](https://github.com/KaririCode-PHP/data-structure/actions/runs/52111000792)).
@@ -86,7 +86,7 @@ branches/lines, not reduce the denominator. No production source, coverage
 filter, required full-suite test or threshold was changed. No full-suite path
 coverage completion is claimed.
 
-## Independent document and migration review (2.1.0 successor)
+## Independent document and migration review (2.0.2 successor)
 
 The successor documentation changes are confined to docblocks, the README,
 this quality record and the changelog. No executable PHP token, dependency
