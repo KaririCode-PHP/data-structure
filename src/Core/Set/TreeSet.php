@@ -13,7 +13,7 @@ use KaririCode\DataStructure\Core\Map\TreeMap;
  * Preconditions: Values use the stable PHP ordering of TreeMap; mixed types may compare as equivalent. The inputs must remain within caller-controlled resource limits.
  * Thread-safety: Mutable instance; callers synchronize writes and access.
  *
- * Side effects: Add, remove and clear mutate the set. Add and remove on a clone also change the original, because both share one map; union() with an empty set gives an independent copy. Union, intersection and difference allocate a new set; no I/O.
+ * Side effects: Add, remove and clear mutate the set. A clone is independent of the original; elements that are objects stay the same objects. Union, intersection and difference allocate a new set; no I/O.
  *
  * Example:
  * ```php
@@ -41,6 +41,14 @@ class TreeSet implements Set, \IteratorAggregate
     public function __construct()
     {
         $this->map = new TreeMap();
+    }
+
+    /**
+     * Copies the map, so that a write to the clone leaves the original as it was.
+     */
+    public function __clone()
+    {
+        $this->map = clone $this->map;
     }
 
     #[\Override]

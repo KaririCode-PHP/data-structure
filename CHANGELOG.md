@@ -13,12 +13,17 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 - Execute the existing fault-injection and rejection controls as the explicit
   `fail-closed` security group in the Composer security gate.
+
+### Fixed
+
+- A cloned `TreeMap` or `TreeSet` is independent of the original. Before, both
+  shared their nodes, and a write to one changed the other or lost its entries.
+
 ### Changed
 
 - Adopt the admitted KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
 - Complete the public-type reference documentation and executable examples;
   clarify collection costs, ordering, key lifetime and caller-managed limits.
-  No runtime or public API change.
 
 ### Documentation
 

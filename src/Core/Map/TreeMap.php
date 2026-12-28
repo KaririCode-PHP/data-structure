@@ -16,7 +16,7 @@ use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
  * Preconditions: Use mutually ordered keys whose comparison remains stable; PHP's less-than and greater-than relations define key equivalence. Use integers or strings when consuming keyed iteration. containsKey() distinguishes an absent key from a stored null.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
- * Side effects: Writes can rotate and recolour nodes to restore tree invariants; no I/O. A clone shares the nodes, so a write to the clone damages the original: copy the entries into a new map instead.
+ * Side effects: Writes can rotate and recolour nodes to restore tree invariants; no I/O. A clone copies the nodes in O(n) and is independent of the original; keys and values that are objects stay the same objects.
  *
  * Example:
  * ```php
@@ -39,6 +39,14 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
 {
     private ?TreeMapNode $root = null;
     private int $size = 0;
+
+    /**
+     * Copies the nodes, so that a write to the clone leaves the original as it was.
+     */
+    public function __clone()
+    {
+        $this->root = $this->copyOf($this->root, null);
+    }
 
     #[\Override]
     public function put(mixed $key, mixed $value): void
@@ -145,6 +153,24 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
     public function getIterator(): \Iterator
     {
         return new \ArrayIterator($this->getItems());
+    }
+
+    /**
+     * The subtree under $node with the same shape and colours, hung from
+     * $parent. A red-black tree is at most 2 log2(n + 1) nodes deep, which
+     * bounds the recursion.
+     */
+    private function copyOf(?TreeMapNode $node, ?TreeMapNode $parent): ?TreeMapNode
+    {
+        if (null === $node) {
+            return null;
+        }
+
+        $copy = new TreeMapNode($node->key, $node->value, $node->color, parent: $parent);
+        $copy->left = $this->copyOf($node->left, $copy);
+        $copy->right = $this->copyOf($node->right, $copy);
+
+        return $copy;
     }
 
     /**

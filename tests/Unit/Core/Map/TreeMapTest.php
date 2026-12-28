@@ -7,6 +7,7 @@ namespace KaririCode\DataStructure\Tests\Unit\Core\Map;
 use KaririCode\DataStructure\Core\Map\TreeMap;
 use KaririCode\DataStructure\Core\Tree\TreeMapNode;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -480,6 +481,122 @@ final class TreeMapTest extends TestCase
         ];
 
         $this->assertSame($expectedItems, $items);
+    }
+
+    // Each row writes to one map after a clone; the other one must not notice.
+    /**
+     * @return iterable<string, array{\Closure(TreeMap): void}>
+     */
+    public static function writesToOneOfTwoMaps(): iterable
+    {
+        yield 'put a new key' => [static function (TreeMap $map): void {
+            $map->put(99, 'new');
+        }];
+        yield 'replace a value' => [static function (TreeMap $map): void {
+            $map->put(5, 'replaced');
+        }];
+        yield 'remove' => [static function (TreeMap $map): void {
+            $map->remove(1);
+            $map->remove(8);
+        }];
+        yield 'clear' => [static function (TreeMap $map): void {
+            $map->clear();
+        }];
+    }
+
+    /**
+     * @param \Closure(TreeMap): void $write
+     */
+    #[Test]
+    #[DataProvider('writesToOneOfTwoMaps')]
+    public function aWriteToAClonePreservesTheOriginal(\Closure $write): void
+    {
+        $entries = $this->fillWithTwentyKeys();
+
+        $clone = clone $this->treeMap;
+        $write($clone);
+
+        $this->assertNotSame($entries, $clone->getItems());
+        $this->assertSame($entries, $this->treeMap->getItems());
+        $this->assertRedBlackTree();
+    }
+
+    /**
+     * @param \Closure(TreeMap): void $write
+     */
+    #[Test]
+    #[DataProvider('writesToOneOfTwoMaps')]
+    public function aWriteToTheOriginalPreservesTheClone(\Closure $write): void
+    {
+        $entries = $this->fillWithTwentyKeys();
+
+        $clone = clone $this->treeMap;
+        $write($this->treeMap);
+
+        $this->assertNotSame($entries, $this->treeMap->getItems());
+        $this->assertSame($entries, $clone->getItems());
+        $this->assertSame(20, $clone->size());
+    }
+
+    // A wrong colour or parent link in the copy shows only when the tree is
+    // rebalanced, so the rules are checked again after every further write.
+    #[Test]
+    public function redBlackRulesHoldInACloneAfterFurtherWrites(): void
+    {
+        $reference = $this->fillWithTwentyKeys();
+        $this->treeMap = clone $this->treeMap;
+        $this->assertRedBlackTree();
+
+        mt_srand(20261228);
+        for ($step = 0; $step < 500; ++$step) {
+            $key = mt_rand(0, 40);
+            if (mt_rand(0, 1) > 0) {
+                $this->treeMap->put($key, 'v' . $step);
+                $reference[$key] = 'v' . $step;
+            } else {
+                $this->assertSame(\array_key_exists($key, $reference), $this->treeMap->remove($key));
+                unset($reference[$key]);
+            }
+            $this->assertRedBlackTree();
+        }
+
+        ksort($reference);
+        $this->assertSame($reference, $this->treeMap->getItems());
+    }
+
+    #[Test]
+    public function anEmptyMapClones(): void
+    {
+        $clone = clone $this->treeMap;
+        $clone->put(1, 'one');
+
+        $this->assertSame([1 => 'one'], $clone->getItems());
+        $this->assertSame(0, $this->treeMap->size());
+        $this->assertSame([], $this->treeMap->getItems());
+    }
+
+    // Keys and values are copied as PHP copies them: an object stays the same object.
+    #[Test]
+    public function aCloneHoldsTheSameValueObjects(): void
+    {
+        $value = new \stdClass();
+        $this->treeMap->put(1, $value);
+
+        $this->assertSame($value, (clone $this->treeMap)->get(1));
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function fillWithTwentyKeys(): array
+    {
+        $entries = [];
+        foreach (range(1, 20) as $key) {
+            $this->treeMap->put($key, "value_$key");
+            $entries[$key] = "value_$key";
+        }
+
+        return $entries;
     }
 
     // Checks the red-black rules, the parent links and the key order.
