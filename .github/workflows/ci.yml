@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 env:
-  KCODE_VERSION: 1.14.0
-  KCODE_SHA256: 02abb14ae870e1a0c11c337f031057e48ac8541bba5bc97f5600d2f0f260e86b
+  KCODE_VERSION: 1.15.0
+  KCODE_SHA256: 27d68088e0d467b7c1f2a3349dab10608198415d88ef086192c7b56169a1bc9a
 
 jobs:
   quality:

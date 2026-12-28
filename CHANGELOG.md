@@ -5,7 +5,9 @@ All notable changes to this package are documented here. The format follows
 follows [Semantic Versioning](https://semver.org/). Releases before 1.2.0 are
 described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-structure/releases).
 
-## [2.0.2] — Unreleased
+## [Unreleased]
+
+## [2.0.2] — 2026-12-28
 
 ### Fixed
 
@@ -29,13 +31,16 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ### Changed
 
-- Adopt KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+- Adopt KaririCode DevKit 1.15.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
 - `dev-main` is an alias of `2.0.x-dev`, so it satisfies `^2.0`. It said `1.2.x-dev`.
 - Complete the public-type reference documentation and executable examples;
   clarify collection costs, ordering, key lifetime and caller-managed limits.
 - `composer test-conformance` checks the rules of the Specification that apply
   to this package. The classes that are not `final` and the public links of the
   nodes are listed there until the next major release.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
 
 ### Documentation
 
@@ -172,6 +177,9 @@ package: PER-CS, PHPStan level 9, Psalm and PHPUnit pass now.
 - Tests: the red-black rules after 4,000 random insertions and removals,
   checked against a plain array, and a regression test for each fix above.
 
-[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/KaririCode-PHP/data-structure/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/KaririCode-PHP/data-structure/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/KaririCode-PHP/data-structure/releases/tag/v1.2.0

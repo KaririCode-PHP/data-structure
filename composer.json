@@ -53,10 +53,10 @@
         "version": "5.0",
         "level": 1
       },
-      "spec": "4.8.1"
+      "spec": "4.11.0"
     },
     "branch-alias": {
-      "dev-main": "2.0.x-dev"
+      "dev-main": "2.x-dev"
     }
   },
   "support": {

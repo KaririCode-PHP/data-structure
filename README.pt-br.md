@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformidade)
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%201-blue)](SECURITY.md)
-[![Spec](https://img.shields.io/badge/Spec-4.8.1-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.8.1)
+[![Spec](https://img.shields.io/badge/Spec-4.11.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.11.0)
 
 Listas, pilhas, filas, mapas, conjuntos e heaps para PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap e mais.
 
@@ -311,7 +311,7 @@ a capacidade e o tipo da chave são dados tipados (`$index`, `$capacity`,
 
 ## Conformidade
 
-Esta revisão declara a KaririCode Specification 4.8.1, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade é o [QD-V4103-COMPLIANCE](docs/quality/QD-V4103-COMPLIANCE.md).
+Esta revisão declara a KaririCode Specification 4.11.0, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade é o [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md).
 
 Os requisitos da ASVS estão mapeados em [SECURITY.md](SECURITY.md); os registros das versões anteriores ficam em [docs/quality](docs/quality).
 
@@ -341,7 +341,8 @@ Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo);
 ## Documentação
 
 - [ADRs](docs/adr/): as decisões da 2.0.0, uma classe por falha e a lane das estruturas.
-- [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates desta revisão.
+- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.0.2](docs/quality/QD-V4110-COMPLIANCE.md): os gates desta versão.
+- [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates de um candidato anterior da 2.0.2.
 - [Baseline do DevKit 1.14.0](docs/quality/DEVKIT-1140-BASELINE.md): as medições feitas quando as verificações de complexidade cognitiva mudaram.
 - [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): os gates da Specification 4.8.1, medidos no CI.
 - [QD-V460-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V460-COMPLIANCE.md): os gates da Specification 4.6.0, medidos no CI.
