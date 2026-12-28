@@ -16,7 +16,7 @@ use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
  * Preconditions: Use mutually ordered keys whose comparison remains stable; PHP's less-than and greater-than relations define key equivalence. Use integers or strings when consuming keyed iteration. containsKey() distinguishes an absent key from a stored null.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
- * Side effects: Writes can rotate and recolour nodes to restore tree invariants; no I/O.
+ * Side effects: Writes can rotate and recolour nodes to restore tree invariants; no I/O. A clone shares the nodes, so a write to the clone damages the original: copy the entries into a new map instead.
  *
  * Example:
  * ```php
@@ -126,7 +126,7 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
      * The entries in key order, as an array: keys convert to array keys as
      * PHP converts them (a bool or a float to an int, null to "").
      *
-     * @throws \TypeError when a key cannot be an array key (an array or an object)
+     * @throws InvalidKeyTypeException when a key cannot be an array key (an array or an object)
      *
      * @return array<array-key, mixed>
      */

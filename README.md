@@ -273,6 +273,9 @@ assert($deque->peekLast() === "First");
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
 - `BinaryHeap::insert()` exists for the `Heap` contract and replaces the element at an index the heap already holds; the heap order then decides where the new one ends up. Use `add()` to add.
 - Any heap type other than `'min'` is a max-heap: a misspelled type is not refused.
+- Do not `clone` a `TreeMap` or a `TreeSet`: the copy shares its nodes with the original, and a write to one changes the other or loses its entries. For an independent set, use `$set->union(new TreeSet())`; for a map, put the entries into a new one. A cloned `LinkedList` is independent.
+- `TreeMap` and `TreeSet` treat objects that PHP cannot order, such as instances of two classes, as one key: the set keeps the first and the map replaces its value.
+- Values of equal priority leave a `BinaryHeap` in no fixed order, not in the order they arrived.
 - The collections hold `mixed`: they carry no generic types for static analysis.
 
 ## Errors

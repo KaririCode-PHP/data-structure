@@ -29,9 +29,9 @@ Security-relevant behaviour:
 - **Size.** No collection caps its size. One filled from untrusted input
   (a request body, a queue) can exhaust memory: limit the input before it
   reaches the collection.
-- **Ordering.** `TreeMap`, `TreeSet` and `BinaryHeap` compare keys with the
-  comparison they are given; keys of mixed types compare as PHP compares
-  them, so validate keys from untrusted input first.
+- **Ordering.** `TreeMap`, `TreeSet` and `BinaryHeap` compare values as
+  PHP does; a heap calls `compareTo()` on values that implement `Comparable`.
+  Mixed types compare as PHP compares them, so validate keys from untrusted input first.
 
 ASVS 5.0 level 1 is declared in `composer.json`; the behaviour above maps to
 V15 (secure coding: resource limits are the caller's). Quality status: the
@@ -40,22 +40,22 @@ CI gates of each release.
 ## Threat model
 
 The assets are collection integrity and the caller's process memory. The input
-values, indexes, keys, and a caller-supplied comparator cross the collection
-boundary. The package has no service, authentication, network, or persistence
+values, indexes and keys cross the collection boundary, and so does the
+`compareTo()` of a value placed in a heap. The package has no service, authentication, network, or persistence
 boundary of its own.
 
 | Threat | Control | Residual risk | ASVS 5.0 |
 |---|---|---|---|
 | Invalid index or key reaches an operation | A read or write of an unavailable index is rejected; an unavailable removal returns false; conversion of a non-array key is rejected | The application validates untrusted values before collection operations | V2 Validation and Business Logic |
 | Memory exhaustion | The package rejects an invalid capacity where a structure accepts one | The application bounds the number and size of values before insertion | V15 Secure Coding and Architecture |
-| Unsafe comparator | Structures use the comparator supplied by the caller | A comparator is trusted application code and must not come from untrusted input | V15 Secure Coding and Architecture |
+| Unsafe comparison code | Structures use PHP's own comparison; only `BinaryHeap` calls code of a value, its `compareTo()` | `compareTo()` is trusted application code | V15 Secure Coding and Architecture |
 
 ## ASVS 5.0 requirement map
 
 | Requirement | Level | Component contribution | Application responsibility | Evidence |
 |---|---|---|---|---|
 | V2.2.1 input validation | 1 | Index and key rejection | Validate untrusted boundary values | ArrayListTest, LinkedListTest, TreeMapTest |
-| V15.2.2 resource-demanding operations | 2 | Explicit structural bounds where provided | Bound collection growth and the cost of the comparator | BinaryHeapTest; caller limits remain required |
+| V15.2.2 resource-demanding operations | 2 | Explicit structural bounds where provided | Bound collection growth and the cost of `compareTo()` | BinaryHeapTest; caller limits remain required |
 
 The explicit `fail-closed` group exercises the existing rejection tests:
 `kcode test --group=fail-closed`. It is not a substitute for external input

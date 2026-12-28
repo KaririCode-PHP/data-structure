@@ -9,7 +9,7 @@ use KaririCode\Contract\DataStructure\Map;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 
 /**
- * Associates a key with a value using PHP array-key lookup.
+ * Finds a value again by its key, for lookups that need no sorted order.
  *
  * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash. Avoid mixing key domains or retaining object-key entries beyond the key object's lifetime. containsKey() distinguishes an absent key from a stored null.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.

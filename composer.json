@@ -1,6 +1,6 @@
 {
   "name": "kariricode/data-structure",
-  "description": "The KaririCode DataStructure component offers advanced PHP data structures, including lists, stacks, queues, maps, and sets. It features efficient, strongly-typed, object-oriented implementations like ArrayList, LinkedList, BinaryHeap, and TreeMap.",
+  "description": "The KaririCode DataStructure component offers advanced PHP data structures, including lists, stacks, queues, maps, and sets. It features object-oriented implementations like ArrayList, LinkedList, BinaryHeap, and TreeMap.",
   "keywords": [
     "data structures",
     "php",
@@ -17,7 +17,6 @@
     "dynamic array",
     "kariricode",
     "oop",
-    "strong typing",
     "algorithms"
   ],
   "homepage": "https://kariricode.org/",
