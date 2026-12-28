@@ -10,16 +10,26 @@ use KaririCode\Contract\DataStructure\Heap;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 
 /**
- * BinaryHeap implementation.
+ * Selects the next minimum or maximum value from an in-memory priority heap.
  *
- * This class implements a binary heap (min-heap or max-heap) using a dynamic array.
- * It provides O(log n) time complexity for add, poll, and remove operations, and O(1) for peek and isEmpty operations.
+ * Preconditions: Pass 'min' or 'max' as the heap type and mutually comparable values. Comparable objects supply comparison through compareTo(). Arbitrary value removal first searches the heap. Bound collection growth before insertion.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Insertion, removal and polling reorder heap storage; no I/O other than effects of comparison code owned by the caller.
+ *
+ * Example:
+ * ```php
+ * $heap = new \KaririCode\DataStructure\Core\Heap\BinaryHeap('min');
+ * $heap->add(10);
+ * $heap->add(3);
+ * assert($heap->poll() === 3);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Heaps
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

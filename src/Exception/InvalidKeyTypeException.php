@@ -30,7 +30,10 @@ use KaririCode\Exception\ConfigurationException;
  *
  * Example:
  *
- *     (new HashMap())->put([1, 2], 'x');   // InvalidKeyTypeException DS_5401
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\InvalidKeyTypeException::notScalarOrObject('array');
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::InvalidKeyType);
+ * ```
  *
  * References: ADR-001; KaririCode Specification 4.8.1 §8.4; ADR-001.
  *

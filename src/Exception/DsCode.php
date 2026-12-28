@@ -27,7 +27,10 @@ use Override;
  *
  * Example:
  *
- *     $error->errorCode === DsCode::IndexOutOfRange; // DS_5402
+ * ```php
+ * $code = \KaririCode\DataStructure\Exception\DsCode::IndexOutOfRange;
+ * assert($code->value === 5402);
+ * ```
  *
  * References: ADR-001; kariricode/exception, CODE-BLOCKS.md.
  *

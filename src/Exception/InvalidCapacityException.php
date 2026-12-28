@@ -29,7 +29,10 @@ use KaririCode\Exception\ConfigurationException;
  *
  * Example:
  *
- *     new ArrayQueue(initialCapacity: 0);   // InvalidCapacityException DS_5400
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\InvalidCapacityException::belowOne(0);
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::InvalidCapacity);
+ * ```
  *
  * References: ADR-001 (one class per failure); KaririCode Specification
  * 4.8.1 §8.4; ADR-001.

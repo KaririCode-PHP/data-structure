@@ -32,7 +32,10 @@ use KaririCode\Exception\CarriesErrorCode;
  *
  * Example:
  *
- *     (new LinkedList())->get('missing');   // ElementNotFoundException DS_5403
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\ElementNotFoundException::noEqualElement();
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::ElementNotFound);
+ * ```
  *
  * References: ADR-001; KaririCode Specification 4.8.1 §8.4; ADR-001.
  *

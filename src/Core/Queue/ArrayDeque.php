@@ -7,16 +7,27 @@ namespace KaririCode\DataStructure\Core\Queue;
 use KaririCode\Contract\DataStructure\Deque;
 
 /**
- * ArrayDeque implementation.
+ * Schedules values from either end of an in-memory double-ended queue.
  *
- * This class implements a double-ended queue using a circular array.
- * It provides amortized O(1) time complexity for add and remove operations at both ends.
+ * Preconditions: Initial capacity must be positive. Null denotes an empty removal or peek; use isEmpty() to distinguish a stored null. Bound growth at the application boundary.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Insertion and removal move the queue boundary; growth allocates a larger buffer. No I/O.
+ *
+ * Example:
+ * ```php
+ * $deque = new \KaririCode\DataStructure\Core\Queue\ArrayDeque(2);
+ * $deque->addFirst('first');
+ * $deque->addLast('last');
+ * assert($deque->removeLast() === 'last');
+ * assert($deque->removeFirst() === 'first');
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Queues
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

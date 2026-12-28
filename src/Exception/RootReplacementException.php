@@ -29,7 +29,10 @@ use KaririCode\Exception\ConfigurationException;
  *
  * Example:
  *
- *     (new TreeNode(1))->replaceWith(new TreeNode(2));   // RootReplacementException DS_5404
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\RootReplacementException::withoutParent();
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::RootReplacement);
+ * ```
  *
  * References: ADR-001; KaririCode Specification 4.8.1 §8.4; ADR-001.
  *

@@ -11,22 +11,27 @@ use KaririCode\DataStructure\Exception\BrokenInvariantException;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 
 /**
- * TreeMap implementation.
+ * Stores mappings in key order using a self-balancing red-black tree.
  *
- * This class implements a map using a self-balancing binary search tree (Red-Black Tree).
- * It provides O(log n) time complexity for put, get, and remove operations.
+ * Preconditions: Use mutually ordered keys whose comparison remains stable; PHP's less-than and greater-than relations define key equivalence. Use integers or strings when consuming keyed iteration. containsKey() distinguishes an absent key from a stored null.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
- * Keys are ordered with PHP's `<` and `>`: two keys neither of which is
- * smaller than the other are the same key, for put() as for get(),
- * containsKey() and remove().
+ * Side effects: Writes can rotate and recolour nodes to restore tree invariants; no I/O.
+ *
+ * Example:
+ * ```php
+ * $map = new \KaririCode\DataStructure\Core\Map\TreeMap();
+ * $map->put(2, 'second');
+ * $map->put(1, 'first');
+ * assert($map->keys() === [1, 2]);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Maps
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @implements \IteratorAggregate<array-key, mixed>
- *
  * @see       https://kariricode.org/
  * @api
  */

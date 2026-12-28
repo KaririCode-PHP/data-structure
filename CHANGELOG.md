@@ -16,6 +16,9 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 ### Changed
 
 - Adopt the admitted KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+- Complete the public-type reference documentation and executable examples;
+  clarify collection costs, ordering, key lifetime and caller-managed limits.
+  No runtime or public API change.
 
 ## [2.0.1] — 2026-12-20
 

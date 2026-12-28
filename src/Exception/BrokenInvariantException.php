@@ -33,7 +33,10 @@ use KaririCode\Exception\CarriesErrorCode;
  *
  * Example:
  *
- *     $map->remove($key);   // only after a defect of TreeMap: BrokenInvariantException DS_5470
+ * ```php
+ * $failure = \KaririCode\DataStructure\Exception\BrokenInvariantException::rotationWithoutRightChild();
+ * assert($failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::BrokenInvariant);
+ * ```
  *
  * References: ADR-001; Cormen et al., "Introduction to Algorithms",
  * chapter 13 (red-black trees); KaririCode Specification 4.8.1 §8.4;

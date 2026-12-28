@@ -35,8 +35,8 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 ## Features
 
 - **ArrayList**: A dynamic array providing fast access and amortized O(1) complexity for adding elements.
-- **LinkedList**: A doubly linked list with O(1) insertion and removal at both ends, and O(n) for arbitrary index access.
-- **BinaryHeap**: A binary heap (min-heap or max-heap) with O(log n) for insertions, removals, and polling.
+- **LinkedList**: A doubly linked list with O(1) append, and O(n) for arbitrary index access and removal by value.
+- **BinaryHeap**: A binary heap (min-heap or max-heap) with O(log n) insertion and polling; removal by value first searches the heap in O(n) time.
 - **HashMap**: A hash-based map providing average O(1) complexity for put, get, and remove operations.
 - **TreeMap**: A self-balancing red-black tree map with O(log n) time complexity for put, get, and remove operations.
 - **TreeSet**: A set implementation backed by `TreeMap`, ensuring elements are stored in a sorted order.
@@ -156,7 +156,8 @@ assert($deque->peekLast() === "First");
 ## Limits
 
 - No collection caps its size: one filled from untrusted input can exhaust memory ([SECURITY.md](SECURITY.md)).
-- `TreeMap`, `TreeSet` and `BinaryHeap` order keys with PHP's comparison: keys of mixed types compare as PHP compares them.
+- `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
+- `HashMap` normalizes scalar keys as PHP array keys and uses object hashes for object keys; do not mix key domains or retain object-key entries beyond the key objects' lifetime.
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
 - `BinaryHeap::insert()` at an index exists for the `Collection` contract and re-heapifies after it: the heap order, not the index, decides where the element ends up.
 - The collections hold `mixed`: they carry no generic types for static analysis.
@@ -193,7 +194,7 @@ capacity and the type of a key are typed data (`$index`, `$capacity`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). The historical [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md) records measurements of version 2.0.0 on the identified CI revision. It is not a fresh admission result for a subsequent revision. The ASVS requirements are mapped in [SECURITY.md](SECURITY.md).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). The historical [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md) records measurements of version 2.0.0 on the identified CI revision. It is not a fresh admission result for a subsequent revision. The [2.0.2 candidate quality record](docs/quality/QD-V4103-COMPLIANCE.md) identifies the current scope and evidence separately. The ASVS requirements are mapped in [SECURITY.md](SECURITY.md).
 
 ## Compatibility
 

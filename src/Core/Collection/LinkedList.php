@@ -9,16 +9,27 @@ use KaririCode\DataStructure\Exception\ElementNotFoundException;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 
 /**
- * LinkedList implementation.
+ * Keeps a sequence of values in linked nodes so appending does not relocate existing nodes.
  *
- * This class implements a doubly-linked list, providing O(1) time complexity
- * for adding and removing elements at both ends, and O(n) for arbitrary index access.
+ * Preconditions: An integer denotes an index; another value denotes an element lookup. Value searches and arbitrary index access traverse the list. Do not mutate returned node links while the list owns them.
+ * Thread-safety: Mutable instance; callers synchronize access and mutation of exposed nodes.
+ *
+ * Side effects: Writes rewire nodes and change the list; a clone copies the nodes, not necessarily their payload objects. No I/O.
+ *
+ * Example:
+ * ```php
+ * $list = new \KaririCode\DataStructure\Core\Collection\LinkedList();
+ * $list->add('first');
+ * $list->add('second');
+ * assert($list->remove('first'));
+ * assert($list->get(0) === 'second');
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Collections
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
  * @api
  */

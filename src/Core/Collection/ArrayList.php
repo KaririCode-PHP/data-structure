@@ -9,6 +9,23 @@ use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 
 /**
+ * Keeps an insertion-ordered batch of values for positional access.
+ *
+ * Preconditions: Use an existing integer index (numeric-string array keys also work) for get() or set(); missing indices are rejected. Bound the number of values at the application boundary.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Insertion, replacement, removal and clear change the collection; there is no I/O.
+ *
+ * Example:
+ * ```php
+ * $list = new \KaririCode\DataStructure\Core\Collection\ArrayList();
+ * $list->add('first');
+ * $list->add('second');
+ * assert($list->get(1) === 'second');
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
+ *
  * @api
  */
 class ArrayList implements Collection

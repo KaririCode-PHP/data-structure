@@ -8,17 +8,27 @@ use KaririCode\Contract\DataStructure\Queue;
 use KaririCode\DataStructure\Exception\InvalidCapacityException;
 
 /**
- * CircularArrayQueue implementation.
+ * Shares circular-buffer storage and FIFO operations between the queue and deque.
  *
- * This class provides the common functionality for array-based queues using a circular array.
+ * Preconditions: Internal abstract implementation; construct a public queue or deque with positive initial capacity. Queue growth is not bounded by the initial capacity.
+ * Thread-safety: Mutable instance; callers must synchronize access.
+ *
+ * Side effects: Insertion, removal and clear change buffer slots and size; growth reallocates the buffer. No I/O.
+ *
+ * Example:
+ * ```php
+ * $queue = new \KaririCode\DataStructure\Core\Queue\ArrayQueue(1);
+ * $queue->enqueue('first');
+ * $queue->enqueue('second');
+ * assert($queue->getItems() === ['first', 'second']);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Queues
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @see       https://kariricode.org/
- *
  * @internal
  */
 abstract class CircularArrayQueue implements Queue

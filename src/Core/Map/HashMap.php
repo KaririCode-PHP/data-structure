@@ -9,19 +9,27 @@ use KaririCode\Contract\DataStructure\Map;
 use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 
 /**
- * HashMap implementation.
+ * Associates a key with a value using PHP array-key lookup.
  *
- * This class implements a hash map using PHP's built-in array as the underlying storage.
- * It provides O(1) average time complexity for put, get, and remove operations.
- * It now properly handles object keys by using their hash.
+ * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash. Avoid mixing key domains or retaining object-key entries beyond the key object's lifetime. containsKey() distinguishes an absent key from a stored null.
+ * Thread-safety: Mutable instance; do not share unsynchronized writes.
+ *
+ * Side effects: Writes replace, remove or clear values; no I/O.
+ *
+ * Example:
+ * ```php
+ * $map = new \KaririCode\DataStructure\Core\Map\HashMap();
+ * $map->put('item', null);
+ * assert($map->containsKey('item'));
+ * assert($map->get('item') === null);
+ * ```
+ *
+ * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
  *
  * @category  Maps
- *
  * @author    Walmir Silva <walmir.silva@kariricode.org>
  * @license   MIT
- *
  * @implements \IteratorAggregate<int|string, mixed>
- *
  * @see       https://kariricode.org/
  * @api
  */

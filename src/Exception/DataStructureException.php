@@ -25,11 +25,16 @@ use Throwable;
  *
  * Example:
  *
- *     try {
- *         $list->get($index);
- *     } catch (DataStructureException $e) {
- *         // $e->errorCode is a DsCode
- *     }
+ * ```php
+ * $list = new \KaririCode\DataStructure\Core\Collection\ArrayList();
+ * $caught = false;
+ * try {
+ *     $list->get(0);
+ * } catch (\KaririCode\DataStructure\Exception\DataStructureException $failure) {
+ *     $caught = $failure->errorCode === \KaririCode\DataStructure\Exception\DsCode::IndexOutOfRange;
+ * }
+ * assert($caught);
+ * ```
  *
  * References: ADR-001.
  *

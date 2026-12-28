@@ -86,14 +86,64 @@ branches/lines, not reduce the denominator. No production source, coverage
 filter, required full-suite test or threshold was changed. No full-suite path
 coverage completion is claimed.
 
+## Independent document and migration review (2.0.2 successor)
+
+The successor documentation changes are confined to docblocks, the README,
+this quality record and the changelog. No executable PHP token, dependency
+lock, benchmark, test assertion, performance baseline or quality threshold
+is changed by this follow-up. Source equality excludes only comments and
+whitespace. The 20 `@api` types and the one `@internal` type now have the
+five labelled §17.1 criteria and a fenced, asserted PHP example. Each
+example exercises the actual shipped type or its public contract. The
+standalone onboarding and Portuguese examples are retained. The README
+corrects the cost of LinkedList removal by value and BinaryHeap removal by
+value, and states key-domain and object-key lifetime limits; these are
+clarifications of existing behaviour, not new runtime guarantees.
+
+Local verification on PHP 8.4.29 with admitted DevKit 1.14.2 (PHAR SHA-256
+`e327eee05cedd853e5a043468ea4ba194b322067cb03e8df3648e28e92eba637`):
+`docs:lint` 10 documents with no issues; `docs:references` no issues
+(30 nonlocal references skipped by the command); `docs:examples:run`
+35 examples passed, none failed or skipped; `cs:fix --check` zero fixes
+in 35 files; `test` 206 tests and 1,612,225 assertions passed.
+This is independent evidence for the documentation revision, not an assertion
+of the final signed-tag admission verdict.
+
+### Mutation disposition
+
+The most recent predecessor CI for `68999793653d79f3745fda5673bb949c2db8790f`
+([run 52146323896](https://github.com/KaririCode-PHP/data-structure/actions/runs/52146323896),
+[job 161246695370](https://github.com/KaririCode-PHP/data-structure/actions/runs/52146323896/job/161246695370))
+reports 545 generated, 446 directly killed, 78 escaped, 21 timeouts,
+no reported errors and 100% mutation code coverage. Reported MSI is 85.69%;
+counting only direct test kills gives 446/545 = 81.83%, above the existing
+80% floor even without treating a timeout as a kill. The timeouts and
+escaped mutants are residual limitations; no equivalence or direct kill
+is asserted for them. The successor requires its own fresh CI evidence.
+
+### Retained 2.x compatibility and risk boundaries
+
+The two public constructor parameter-count baselines remain unchanged.
+Collection snapshots retain the shared Contract's `getItems` method;
+LinkedList's existing PHP `__clone` copies list nodes (not necessarily
+payload objects). The public node links and colour operations retain the
+2.x compatibility promise, so callers must maintain node topology and
+serialize mutations. Arbitrary collection growth is not capped. Heap mode
+selection and PHP scalar and object-key normalization remain legacy public
+behaviour, with caller preconditions and limitations documented instead of
+changing accepted inputs in a patch release. These are explicit inherited
+compatibility and correctness risks, not a new §18 exception or a claim
+of zero historical deviations. A strict G5 verdict requires the maintainer's
+normative disposition of the retained API; no waiver is claimed here.
+
 ## Remaining review
 
-The two existing public constructor parameter-count entries remain documented in tools/complexity-baseline.json; no new entries. No independent full-source review is claimed.
-
-The CI result does not establish independent review of all C1–C5
-documentation criteria (G2) or no P0 across the whole package (G3).
-The reported mutation timeouts/errors remain visible, not counted as direct
-kills in this record. Record and resolve their disposition, complete any
-remaining coverage evidence and rerun the full owner-governed G6 for the
-new documentation-bound revision. No release or signed
-tag should proceed until the applicable gates are satisfied.
+The reviewed follow-up corrects the concrete public-type documentation gaps
+and all 35 examples run; the content review of public-type C1–C5 is now
+recorded above. The migration did not alter the component's risk boundary,
+public signatures or runtime instructions. No new P0 was identified in the
+reviewed migration and documentation scope; this is not an independent
+certification of every original algorithm. The previous coverage measurement
+and the exact predecessor's mutation evidence retain their stated scopes.
+Fresh revision-bound CI, SBOM and owner-governed G6 remain required, along
+with any remaining normative dispositions, before publishing a signed tag.
