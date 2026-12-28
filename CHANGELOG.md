@@ -20,6 +20,12 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
   clarify collection costs, ordering, key lifetime and caller-managed limits.
   No runtime or public API change.
 
+### Documentation
+
+- The README, in English and Portuguese, now opens with what the library is
+  for, its use cases and its feature families (Specification 4.11.0 §17.2,
+  E-101).
+
 ## [2.0.1] — 2026-12-20
 
 ### Changed

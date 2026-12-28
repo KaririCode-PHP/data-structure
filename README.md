@@ -8,14 +8,23 @@
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%201-blue)](SECURITY.md)
 [![Spec](https://img.shields.io/badge/Spec-4.8.1-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.8.1)
 
-Typed lists, stacks, queues, maps, sets and heaps for PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap and more.
+Lists, stacks, queues, maps, sets and heaps for PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap and more.
 
-The **KaririCode Data Structure** component provides a collection of advanced data structures implemented in PHP, designed with strong typing and object-oriented principles. It includes implementations for various common structures like dynamic arrays, linked lists, heaps, queues, maps, sets, and stacks.
+A PHP array can play a list, a queue, a map and a set, but the code that uses it
+does not say which one it is, and it leaves the order, the priority and the empty
+case to each caller. This library gives each need its own class, with the
+operations that belong to it.
+
+Use it to run the most urgent task first, process work in arrival order, keep
+results sorted by key while they arrive, or compare two sets of permissions. The
+structures live in the memory of one PHP process: no framework, no extension and
+no running service.
 
 [Português](README.pt-br.md)
 
 ## Contents
 
+- [Overview](#overview)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -32,16 +41,57 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [Changelog](#changelog)
 - [License](#license)
 
+## Overview
+
+Choose the structure by the way you take the values out: in the order they came,
+last in first out, by priority, by key or in sorted order. Each class keeps that
+order on every write and implements an interface of kariricode/contract, so your
+code can ask for a `Queue` or a `Map` and not for one implementation.
+
+| You want to … | Use | See |
+|---|---|---|
+| Keep a batch in insertion order and read it by position | `ArrayList` | [Example](#arraylist-preserve-order-in-an-in-memory-batch) |
+| Handle work in arrival order | `ArrayQueue` | [Example](#arrayqueue-example) |
+| Add and take work at both ends, as in a sliding window | `ArrayDeque` | [Example](#arraydeque-example) |
+| Undo the last step, or walk a tree depth first | `ArrayStack` | [Example](#arraystack-example) |
+| Take the most urgent task, or the smallest or largest value, next | `BinaryHeap` | [Example](#binaryheap-example) |
+| Look a value up by its key | `HashMap` | [Example](#hashmap-example) |
+| Keep a report or a schedule sorted by key while it fills | `TreeMap` | [Example](#treemap-example) |
+| Keep unique, sorted values and compare two groups of them | `TreeSet` | [Example](#treeset-example) |
+
+The library holds values and nothing else. The application limits how many it
+stores and validates them, and writes them to a file or a database when they must
+outlive the process. For jobs that other processes run, use kariricode/queue; for
+values that expire, kariricode/cache.
+
 ## Features
 
-- **ArrayList**: A dynamic array providing fast access and amortized O(1) complexity for adding elements.
-- **LinkedList**: A doubly linked list with O(1) append, and O(n) for arbitrary index access and removal by value.
-- **BinaryHeap**: A binary heap (min-heap or max-heap) with O(log n) insertion and polling; removal by value first searches the heap in O(n) time.
-- **HashMap**: A hash-based map providing average O(1) complexity for put, get, and remove operations.
-- **TreeMap**: A self-balancing red-black tree map with O(log n) time complexity for put, get, and remove operations.
-- **TreeSet**: A set implementation backed by `TreeMap`, ensuring elements are stored in a sorted order.
-- **ArrayDeque**: A double-ended queue using a circular array with amortized O(1) operations at both ends.
-- **ArrayStack**: A stack implemented using a dynamic array, providing O(1) complexity for push, pop, and peek operations.
+| Family | Class | Order | Cost of the main operations |
+|---|---|---|---|
+| Lists | [`ArrayList`](#arraylist-preserve-order-in-an-in-memory-batch) | insertion | append amortized O(1), read and replace by index O(1), find or remove by value O(n) |
+| Lists | [`LinkedList`](#linkedlist-example) | insertion | append O(1); read by index, find and remove by value O(n), without moving the other values |
+| Queues | [`ArrayQueue`](#arrayqueue-example) | first in, first out | add and take amortized O(1) |
+| Queues | [`ArrayDeque`](#arraydeque-example) | both ends | add and take at either end amortized O(1) |
+| Stack | [`ArrayStack`](#arraystack-example) | last in, first out | push, pop and peek O(1) |
+| Heap | [`BinaryHeap`](#binaryheap-example) | smallest first (`'min'`, the default) or largest first (`'max'`) | add and take O(log n), peek O(1), remove by value O(n) |
+| Maps | [`HashMap`](#hashmap-example) | insertion | write, read and remove O(1) on average |
+| Maps | [`TreeMap`](#treemap-example) | sorted by key (red-black tree) | write, read and remove O(log n) |
+| Set | [`TreeSet`](#treeset-example) | sorted, no repeated value | add, find and remove O(log n) |
+
+- **Your own priority** — a heap compares plain values as PHP does, or calls
+  `compareTo()` when the values implement kariricode/contract's `Comparable`.
+- **Set operations** — union, intersection and difference return a new set and
+  leave both operands as they were.
+- **Reading it all** — the maps and the set work in `foreach`; the lists, queues,
+  stack, `TreeMap` and `TreeSet` give their values as an array with `getItems()`.
+- **Queues that grow** — a queue or a deque takes an initial capacity (16 unless
+  set) and doubles it when it is full.
+- **Nodes** — `LinkedList::find()` returns the list's node with its neighbours,
+  and the package exposes a plain tree node (`TreeNode`) and a red-black one
+  (`TreeMapNode`) for a tree of your own. Read them; changing the links of a node
+  that a list still owns breaks the list.
+- **Typed failures** — an unavailable index, a key of a wrong type or a bad
+  capacity throws its own exception class with a code ([Errors](#errors)).
 
 ## Requirements
 
@@ -50,8 +100,6 @@ The **KaririCode Data Structure** component provides a collection of advanced da
 - [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^2.2.1
 
 ## Installation
-
-To install the **KaririCode DataStructure** component, use the following command:
 
 ```bash
 composer require kariricode/data-structure
@@ -94,6 +142,18 @@ $linkedList->remove("First");
 assert($linkedList->get(0) === "Second");
 ```
 
+### ArrayQueue Example
+
+```php
+use KaririCode\DataStructure\Core\Queue\ArrayQueue;
+
+$queue = new ArrayQueue();
+$queue->enqueue("welcome e-mail");
+$queue->enqueue("invoice");
+assert($queue->dequeue() === "welcome e-mail");
+assert($queue->peek() === "invoice");
+```
+
 ### BinaryHeap Example
 
 ```php
@@ -106,6 +166,29 @@ $heap->add(20);
 assert($heap->poll() === 5); // min-heap by default
 ```
 
+Values that implement `Comparable` decide their own priority:
+
+```php
+use KaririCode\Contract\DataStructure\Behavioral\Comparable;
+use KaririCode\DataStructure\Core\Heap\BinaryHeap;
+
+final readonly class Task implements Comparable
+{
+    public function __construct(public string $name, public int $urgency) {}
+
+    public function compareTo(mixed $other): int
+    {
+        return $other instanceof self ? $this->urgency <=> $other->urgency : 1;
+    }
+}
+
+$tasks = new BinaryHeap('max');
+$tasks->add(new Task('send the newsletter', 1));
+$tasks->add(new Task('capture the payment', 9));
+$next = $tasks->poll();
+assert($next instanceof Task && $next->name === 'capture the payment');
+```
+
 ### HashMap Example
 
 ```php
@@ -114,6 +197,18 @@ use KaririCode\DataStructure\Core\Map\HashMap;
 $map = new HashMap();
 $map->put("key1", "value1");
 assert($map->get("key1") === "value1");
+```
+
+### TreeMap Example
+
+```php
+use KaririCode\DataStructure\Core\Map\TreeMap;
+
+$revenue = new TreeMap();
+$revenue->put("2026-03", 310);
+$revenue->put("2026-01", 120);
+assert($revenue->keys() === ["2026-01", "2026-03"]);
+assert($revenue->get("2026-03") === 310);
 ```
 
 ### TreeSet Example
@@ -125,6 +220,19 @@ $set = new TreeSet();
 $set->add("value1");
 $set->add("value2");
 assert($set->contains("value1"));
+```
+
+Compare what a user has with what a task needs:
+
+```php
+use KaririCode\DataStructure\Core\Set\TreeSet;
+
+$granted = new TreeSet();
+$granted->add("read");
+$needed = new TreeSet();
+$needed->add("write");
+$needed->add("read");
+assert($needed->difference($granted)->getItems() === ["write"]);
 ```
 
 ### ArrayStack Example
@@ -156,10 +264,15 @@ assert($deque->peekLast() === "First");
 ## Limits
 
 - No collection caps its size: one filled from untrusted input can exhaust memory ([SECURITY.md](SECURITY.md)).
+- The structures live in one process and are not synchronized: nothing is saved, and nothing is shared between workers.
+- An empty queue, stack or heap and an absent map key give `null`. When you store `null` yourself, ask `isEmpty()` or `containsKey()` first.
+- `TreeMap` and `TreeSet` compare numeric strings as numbers, as PHP does: `"1"` and `"01"` are one key. Do not use them to keep such codes apart.
+- `TreeMap::getItems()` and `foreach` turn keys into PHP array keys: `1.2` and `1.7` become one entry. `keys()` and `values()` give every entry.
 - `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
-- `HashMap` normalizes scalar keys as PHP array keys and uses object hashes for object keys; do not mix key domains or retain object-key entries beyond the key objects' lifetime.
+- `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()` and the map does not keep the object: once the object is gone, PHP can give its hash to a new one, which then finds the old entry. Keep the key objects alive as long as the entries.
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
-- `BinaryHeap::insert()` at an index exists for the `Collection` contract and re-heapifies after it: the heap order, not the index, decides where the element ends up.
+- `BinaryHeap::insert()` exists for the `Heap` contract and replaces the element at an index the heap already holds; the heap order then decides where the new one ends up. Use `add()` to add.
+- Any heap type other than `'min'` is a max-heap: a misspelled type is not refused.
 - The collections hold `mixed`: they carry no generic types for static analysis.
 
 ## Errors
@@ -194,7 +307,9 @@ capacity and the type of a key are typed data (`$index`, `$capacity`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). The historical [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md) records measurements of version 2.0.0 on the identified CI revision. It is not a fresh admission result for a subsequent revision. The [2.0.2 candidate quality record](docs/quality/QD-V4103-COMPLIANCE.md) identifies the current scope and evidence separately. The ASVS requirements are mapped in [SECURITY.md](SECURITY.md).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V4103-COMPLIANCE](docs/quality/QD-V4103-COMPLIANCE.md).
+
+The ASVS requirements are mapped in [SECURITY.md](SECURITY.md); the records of earlier versions are in [docs/quality](docs/quality).
 
 ## Compatibility
 
@@ -204,13 +319,7 @@ The 20 public types tagged `@api` are covered: within 2.x, a release does not re
 
 This package keeps no QA tools in `require-dev`. [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) installs PHPUnit, PHPStan, Psalm, PHP-CS-Fixer, Infection and the complexity rules, at the versions `devkit.php` pins, into `.kcode/` (git-ignored) the first time a command needs them.
 
-Install `kcode` 1.14.0 once (PHP 8.4+), checking its SHA-256:
-
-```bash
-curl -fsSLo kcode.phar https://github.com/KaririCode-PHP/devkit/releases/download/v1.14.0/kcode.phar
-curl -fsSLo kcode.phar.sha256 https://github.com/KaririCode-PHP/devkit/releases/download/v1.14.0/kcode.phar.sha256
-sha256sum -c kcode.phar.sha256 && sudo install -m 0755 kcode.phar /usr/local/bin/kcode
-```
+Install once the `kcode` release that [`ci.yml`](.github/workflows/ci.yml) pins by version and SHA-256 (PHP 8.4+).
 
 From the repository root:
 
@@ -227,6 +336,8 @@ Project overrides go in `devkit.php` (`kcode init --config` writes a template); 
 ## Documentation
 
 - [ADRs](docs/adr/): the decisions behind 2.0.0, one class per failure and the structures lane.
+- [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): the gates of this revision.
+- [DevKit 1.14.0 baseline](docs/quality/DEVKIT-1140-BASELINE.md): the measurements taken when the cognitive complexity checks changed.
 - [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): the gates of Specification 4.8.1, measured in CI.
 - [QD-V460-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V460-COMPLIANCE.md): the gates of Specification 4.6.0, measured in CI.
 
