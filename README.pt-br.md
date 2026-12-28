@@ -271,7 +271,7 @@ assert($deque->peekLast() === "Primeiro");
 - `TreeMap` e `TreeSet` comparam strings numéricas como números, como o PHP faz: `"1"` e `"01"` são uma só chave. Não os use para distinguir códigos assim.
 - `TreeMap::getItems()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
 - `TreeMap`, `TreeSet` e `BinaryHeap` usam a comparação do PHP para valores comuns; o heap também aceita objetos que implementam `Comparable`. Use uma ordenação consistente e não misture domínios de chave incompatíveis.
-- O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa.
+- O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa. Não serialize um mapa com chaves que são objetos: `serialize()` grava os objetos-chave, com os dados privados deles, e falha se um deles guarda uma closure; depois de `unserialize()` os hashes estão vencidos, então um objeto-chave não encontra mais a sua entrada e um objeto qualquer pode encontrá-la.
 - As chaves de `ArrayList` são ints ou strings; qualquer outro tipo de chave é recusado em tempo de execução.
 - `BinaryHeap::insert()` existe pelo contrato `Heap`: ele acrescenta o elemento, e a ordem do heap, não o índice, decide onde ele fica. `add()` faz o mesmo sem índice.
 - Qualquer tipo de heap diferente de `'min'` é um max-heap: um tipo escrito errado não é recusado.
@@ -332,7 +332,7 @@ composer install          # só as dependências de runtime
 kcode init                # o toolchain fixado em devkit.php, em .kcode/
 composer check            # estilo, PHPStan, Psalm, complexidade, as suítes, mutação
 composer test-conformance # as regras da Especificação, lidas do código
-composer security         # validate, audit dos dois locks, varredura de segredos
+composer security         # validate, audit dos dois locks, varredura de segredos, testes fail-closed
 composer perf-cachegrind  # a lane data-structure-ops contra a baseline (Valgrind; ADR-002)
 ```
 

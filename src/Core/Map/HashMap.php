@@ -11,7 +11,7 @@ use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 /**
  * Finds a value again by its key, for lookups that need no sorted order.
  *
- * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash, which is also what keys() returns for them. Avoid mixing key domains. containsKey() distinguishes an absent key from a stored null.
+ * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash, which is also what keys() returns for them. Avoid mixing key domains. containsKey() distinguishes an absent key from a stored null. Do not serialize a map with object keys: the payload holds the key objects, and their hashes are stale after unserialize().
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
  * Side effects: Writes replace, remove or clear values; no I/O. The map keeps a key object alive until its entry is removed or the map is cleared.

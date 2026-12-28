@@ -269,7 +269,7 @@ assert($deque->peekLast() === "First");
 - `TreeMap` and `TreeSet` compare numeric strings as numbers, as PHP does: `"1"` and `"01"` are one key. Do not use them to keep such codes apart.
 - `TreeMap::getItems()` and `foreach` turn keys into PHP array keys: `1.2` and `1.7` become one entry. `keys()` and `values()` give every entry.
 - `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
-- `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map.
+- `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map. Do not serialize a map with object keys: `serialize()` writes the key objects, their private data included, and fails on one that holds a closure; after `unserialize()` the hashes are stale, so a key object no longer finds its entry and an unrelated object can find it.
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
 - `BinaryHeap::insert()` exists for the `Heap` contract: it adds the element, and the heap order, not the index, decides where it ends up. `add()` does the same without an index.
 - Any heap type other than `'min'` is a max-heap: a misspelled type is not refused.
@@ -330,7 +330,7 @@ composer install          # runtime dependencies only
 kcode init                # the toolchain pinned in devkit.php, into .kcode/
 composer check            # style, PHPStan, Psalm, complexity, the suites, mutation
 composer test-conformance # the rules of the Specification, read from the code
-composer security         # validate, audit of both locks, secret scan
+composer security         # validate, audit of both locks, secret scan, fail-closed tests
 composer perf-cachegrind  # the data-structure-ops lane against its baseline (Valgrind; ADR-002)
 ```
 

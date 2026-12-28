@@ -7,6 +7,18 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [2.0.2] — Unreleased
 
+### Fixed
+
+- A cloned `TreeMap` or `TreeSet` is independent of the original. Before, both
+  shared their nodes, and a write to one changed the other or lost its entries.
+  A subclass that declares its own `__clone()` must make it public.
+- `HashMap` keeps a key object alive while its entry exists, so a new object no
+  longer finds the entry of a key that was freed. `serialize()` of a map now
+  writes its key objects too, and fails when one cannot be serialized.
+- `BinaryHeap::insert()` keeps the element that already held the index, so the
+  heap grows by one, and loses none when a `compareTo()` throws. Before, the new
+  element replaced it.
+
 ### Security
 
 - Record the maintainer-approved risk-based vulnerability remediation targets (ASVS 5.0 V15.1.1).
@@ -14,19 +26,9 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 - Execute the existing fault-injection and rejection controls as the explicit
   `fail-closed` security group in the Composer security gate.
 
-### Fixed
-
-- A cloned `TreeMap` or `TreeSet` is independent of the original. Before, both
-  shared their nodes, and a write to one changed the other or lost its entries.
-- `HashMap` keeps a key object alive while its entry exists, so a new object no
-  longer finds the entry of a key that was freed.
-- `BinaryHeap::insert()` keeps the element that already held the index, so the
-  heap grows by one, and loses none when a `compareTo()` throws. Before, the new
-  element replaced it.
-
 ### Changed
 
-- Adopt the admitted KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+- Adopt KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
 - Complete the public-type reference documentation and executable examples;
   clarify collection costs, ordering, key lifetime and caller-managed limits.
 - `composer test-conformance` checks the rules of the Specification that apply

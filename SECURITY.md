@@ -55,7 +55,7 @@ boundary of its own.
 | Requirement | Level | Component contribution | Application responsibility | Evidence |
 |---|---|---|---|---|
 | V2.2.1 input validation | 1 | Index and key rejection | Validate untrusted boundary values | ArrayListTest, LinkedListTest, TreeMapTest |
-| V15.2.2 resource-demanding operations | 2 | Explicit structural bounds where provided | Bound collection growth and the cost of `compareTo()` | BinaryHeapTest; caller limits remain required |
+| V15.2.2 resource-demanding operations | 2 | No collection caps its size; a queue or deque refuses an initial capacity below 1 (5400) | Bound collection growth and the cost of `compareTo()` | `ArrayQueueTest::aCapacityBelowOneIsCarriedByTheFailure`; caller limits remain required |
 
 The explicit `fail-closed` group exercises the existing rejection tests:
 `kcode test --group=fail-closed`. It is not a substitute for external input
