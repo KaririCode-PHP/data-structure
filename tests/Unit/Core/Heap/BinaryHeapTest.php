@@ -220,6 +220,7 @@ final class BinaryHeapTest extends TestCase
             $heap->add($elements[3]);
 
             $fails = true;
+
             try {
                 $heap->insert($index, $elements[9]);
                 $this->fail('the comparison fails');
