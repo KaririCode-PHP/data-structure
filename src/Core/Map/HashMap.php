@@ -11,10 +11,10 @@ use KaririCode\DataStructure\Exception\InvalidKeyTypeException;
 /**
  * Finds a value again by its key, for lookups that need no sorted order.
  *
- * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash. Avoid mixing key domains or retaining object-key entries beyond the key object's lifetime. containsKey() distinguishes an absent key from a stored null.
+ * Preconditions: Use scalar, null or object keys; unsupported keys are rejected. Scalar keys use PHP normalization and object keys use their object hash, which is also what keys() returns for them. Avoid mixing key domains. containsKey() distinguishes an absent key from a stored null.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
- * Side effects: Writes replace, remove or clear values; no I/O.
+ * Side effects: Writes replace, remove or clear values; no I/O. The map keeps a key object alive until its entry is removed or the map is cleared.
  *
  * Example:
  * ```php
@@ -37,6 +37,14 @@ class HashMap implements Map, IterableCollection, \IteratorAggregate
 {
     /** @var array<int|string, mixed> */
     private array $map = [];
+
+    /**
+     * The key objects, by their hash. PHP gives the hash of a freed object to
+     * a new one, which would then find the entry of the old key.
+     *
+     * @var array<int|string, object>
+     */
+    private array $keyObjects = [];
 
     /**
      * Converts a mixed-type key into a valid array key (int or string).
@@ -78,6 +86,9 @@ class HashMap implements Map, IterableCollection, \IteratorAggregate
     {
         $internalKey = $this->getInternalKey($key);
         $this->map[$internalKey] = $value;
+        if (\is_object($key)) {
+            $this->keyObjects[$internalKey] = $key;
+        }
     }
 
     #[\Override]
@@ -96,7 +107,7 @@ class HashMap implements Map, IterableCollection, \IteratorAggregate
 
         // The check is performed with the already handled key (int|string).
         if (\array_key_exists($internalKey, $this->map)) {
-            unset($this->map[$internalKey]);
+            unset($this->map[$internalKey], $this->keyObjects[$internalKey]);
 
             return true;
         }
@@ -123,6 +134,7 @@ class HashMap implements Map, IterableCollection, \IteratorAggregate
     public function clear(): void
     {
         $this->map = [];
+        $this->keyObjects = [];
     }
 
     /**

@@ -147,4 +147,60 @@ final class HashMapTest extends TestCase
             self::assertSame('[DS_5401] A key of a HashMap must be a scalar or an object.', $e->getMessage());
         }
     }
+
+    // PHP gives the hash of a freed object to the next one it creates, so the
+    // map has to keep its key objects alive.
+    #[Test]
+    public function aNewObjectDoesNotFindTheEntryOfADroppedKey(): void
+    {
+        $key = new \stdClass();
+        $this->hashMap->put($key, 'first');
+        unset($key);
+
+        $other = new \stdClass();
+
+        $this->assertFalse($this->hashMap->containsKey($other));
+        $this->assertNull($this->hashMap->get($other));
+        $this->assertFalse($this->hashMap->remove($other));
+
+        $this->hashMap->put($other, 'second');
+        $this->assertSame(['first', 'second'], $this->hashMap->values());
+    }
+
+    #[Test]
+    public function anObjectKeyIsReportedByItsHash(): void
+    {
+        $key = new \stdClass();
+        $this->hashMap->put($key, 'value');
+
+        $this->assertSame('value', $this->hashMap->get($key));
+        $this->assertSame([spl_object_hash($key)], $this->hashMap->keys());
+    }
+
+    #[Test]
+    public function removeReleasesTheKeyObject(): void
+    {
+        $key = new \stdClass();
+        $reference = \WeakReference::create($key);
+        $this->hashMap->put($key, 'value');
+
+        $this->assertTrue($this->hashMap->remove($key));
+        unset($key);
+
+        $this->assertNull($reference->get());
+    }
+
+    #[Test]
+    public function clearReleasesTheKeyObjects(): void
+    {
+        $key = new \stdClass();
+        $reference = \WeakReference::create($key);
+        $this->hashMap->put($key, 'value');
+        unset($key);
+        $this->assertNotNull($reference->get());
+
+        $this->hashMap->clear();
+
+        $this->assertNull($reference->get());
+    }
 }

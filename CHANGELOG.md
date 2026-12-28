@@ -18,6 +18,8 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 - A cloned `TreeMap` or `TreeSet` is independent of the original. Before, both
   shared their nodes, and a write to one changed the other or lost its entries.
+- `HashMap` keeps a key object alive while its entry exists, so a new object no
+  longer finds the entry of a key that was freed.
 
 ### Changed
 
