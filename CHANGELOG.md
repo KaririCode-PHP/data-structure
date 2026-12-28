@@ -29,6 +29,7 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 ### Changed
 
 - Adopt KaririCode DevKit 1.14.0 and its first-party cognitive complexity checks; preserve the existing quality thresholds and all other toolchain lock records.
+- `dev-main` is an alias of `2.0.x-dev`, so it satisfies `^2.0`. It said `1.2.x-dev`.
 - Complete the public-type reference documentation and executable examples;
   clarify collection costs, ordering, key lifetime and caller-managed limits.
 - `composer test-conformance` checks the rules of the Specification that apply
