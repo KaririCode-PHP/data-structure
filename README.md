@@ -271,7 +271,7 @@ assert($deque->peekLast() === "First");
 - `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
 - `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map.
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
-- `BinaryHeap::insert()` exists for the `Heap` contract and replaces the element at an index the heap already holds; the heap order then decides where the new one ends up. Use `add()` to add.
+- `BinaryHeap::insert()` exists for the `Heap` contract: it adds the element, and the heap order, not the index, decides where it ends up. `add()` does the same without an index.
 - Any heap type other than `'min'` is a max-heap: a misspelled type is not refused.
 - `TreeMap` and `TreeSet` treat objects that PHP cannot order, such as instances of two classes, as one key: the set keeps the first and the map replaces its value.
 - Values of equal priority leave a `BinaryHeap` in no fixed order, not in the order they arrived.

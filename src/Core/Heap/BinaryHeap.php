@@ -12,7 +12,7 @@ use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
 /**
  * Selects the next minimum or maximum value from an in-memory priority heap.
  *
- * Preconditions: Pass 'min' or 'max' as the heap type and mutually comparable values. Comparable objects supply comparison through compareTo(). Arbitrary value removal first searches the heap. Bound collection growth before insertion.
+ * Preconditions: Pass 'min' or 'max' as the heap type and mutually comparable values. Comparable objects supply comparison through compareTo(). insert() takes an index from 0 to size(), but the heap order decides where the element ends up. Arbitrary value removal first searches the heap. Bound collection growth before insertion.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
  * Side effects: Insertion, removal and polling reorder heap storage; no I/O other than effects of comparison code owned by the caller.
@@ -58,12 +58,25 @@ class BinaryHeap implements Heap, Countable
     {
         // Inserting at a specific index is not typical for a binary heap
         // but we'll implement it to satisfy the interface
-        if ($index < 0 || $index > $this->size()) {
+        $size = $this->size();
+        if ($index < 0 || $index > $size) {
             throw IndexOutOfRangeException::noElementAt($index);
         }
+        if ($index === $size) {
+            $this->heap[] = $element;
+            $this->heapifyUp();
+
+            return;
+        }
+
+        $displaced = $this->heap[$index];
         $this->heap[$index] = $element;
         $this->heapifyUp($index);
         $this->heapifyDown($index);
+
+        // The element that held the index stays in the heap: it goes to the end.
+        $this->heap[] = $displaced;
+        $this->heapifyUp();
     }
 
     #[\Override]

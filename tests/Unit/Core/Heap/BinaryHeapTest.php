@@ -163,6 +163,43 @@ final class BinaryHeapTest extends TestCase
         $heap->insert(-1, 4);
     }
 
+    // insert() adds, at any index the heap holds and at its end: nothing is replaced.
+    #[Test]
+    public function insertKeepsEveryElementAtAnyIndex(): void
+    {
+        $elements = [10, 20, 30, 40, 50, 60, 70];
+
+        foreach (['min', 'max'] as $type) {
+            foreach (range(0, \count($elements)) as $index) {
+                foreach ([5, 35, 75] as $inserted) {
+                    $heap = new BinaryHeap($type);
+                    foreach ($elements as $element) {
+                        $heap->add($element);
+                    }
+
+                    $heap->insert($index, $inserted);
+
+                    $expected = [...$elements, $inserted];
+                    'min' === $type ? sort($expected) : rsort($expected);
+                    $this->assertSame(\count($expected), $heap->size());
+                    $this->assertSame($expected, $this->pollAll($heap), "insert($index, $inserted) into a $type-heap");
+                }
+            }
+        }
+    }
+
+    #[Test]
+    public function insertKeepsANullElementItDisplaces(): void
+    {
+        $heap = new BinaryHeap();
+        $heap->add(null);
+
+        $heap->insert(0, 5);
+
+        $this->assertSame(2, $heap->size());
+        $this->assertSame([null, 5], $this->pollAll($heap));
+    }
+
     #[Test]
     public function comparableElements(): void
     {
@@ -243,5 +280,18 @@ final class BinaryHeapTest extends TestCase
 
         $this->assertTrue($result1);
         $this->assertFalse($result2);
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private function pollAll(BinaryHeap $heap): array
+    {
+        $elements = [];
+        while (! $heap->isEmpty()) {
+            $elements[] = $heap->poll();
+        }
+
+        return $elements;
     }
 }
