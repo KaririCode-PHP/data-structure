@@ -56,26 +56,13 @@ class BinaryHeap implements Heap, Countable
     #[\Override]
     public function insert(int $index, mixed $element): void
     {
-        // Inserting at a specific index is not typical for a binary heap
-        // but we'll implement it to satisfy the interface
-        $size = $this->size();
-        if ($index < 0 || $index > $size) {
+        if ($index < 0 || $index > $this->size()) {
             throw IndexOutOfRangeException::noElementAt($index);
         }
-        if ($index === $size) {
-            $this->heap[] = $element;
-            $this->heapifyUp();
 
-            return;
-        }
-
-        $displaced = $this->heap[$index];
-        $this->heap[$index] = $element;
-        $this->heapifyUp($index);
-        $this->heapifyDown($index);
-
-        // The element that held the index stays in the heap: it goes to the end.
-        $this->heap[] = $displaced;
+        // The Heap contract asks for an index, but the heap order decides the
+        // place. The element goes to the end first, so no other one is displaced.
+        $this->heap[] = $element;
         $this->heapifyUp();
     }
 

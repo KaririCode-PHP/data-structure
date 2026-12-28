@@ -20,8 +20,9 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
   shared their nodes, and a write to one changed the other or lost its entries.
 - `HashMap` keeps a key object alive while its entry exists, so a new object no
   longer finds the entry of a key that was freed.
-- `BinaryHeap::insert()` keeps the element that already held the index. Before,
-  the new element replaced it.
+- `BinaryHeap::insert()` keeps the element that already held the index, so the
+  heap grows by one, and loses none when a `compareTo()` throws. Before, the new
+  element replaced it.
 
 ### Changed
 

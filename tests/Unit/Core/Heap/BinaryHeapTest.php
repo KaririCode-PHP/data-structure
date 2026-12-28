@@ -201,6 +201,37 @@ final class BinaryHeapTest extends TestCase
     }
 
     #[Test]
+    public function insertLosesNoElementWhenAComparisonFails(): void
+    {
+        foreach (range(0, 3) as $index) {
+            $fails = false;
+            $elements = [];
+            foreach ([1, 2, 3, 9] as $number) {
+                $elements[$number] = $this->createStub(Comparable::class);
+                $elements[$number]->method('compareTo')->willReturnCallback(
+                    static function (mixed $other) use (&$fails, &$elements, $number): int {
+                        return $fails ? throw new \DomainException('no order') : $number <=> array_search($other, $elements, true);
+                    },
+                );
+            }
+            $heap = new BinaryHeap();
+            $heap->add($elements[1]);
+            $heap->add($elements[2]);
+            $heap->add($elements[3]);
+
+            $fails = true;
+            try {
+                $heap->insert($index, $elements[9]);
+                $this->fail('the comparison fails');
+            } catch (\DomainException) {
+                $fails = false;
+            }
+
+            $this->assertSame(array_values($elements), $this->pollAll($heap), "insert($index)");
+        }
+    }
+
+    #[Test]
     public function comparableElements(): void
     {
         $element1 = $this->createStub(Comparable::class);
