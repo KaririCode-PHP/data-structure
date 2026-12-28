@@ -331,6 +331,7 @@ Na raiz do repositório:
 composer install          # só as dependências de runtime
 kcode init                # o toolchain fixado em devkit.php, em .kcode/
 composer check            # estilo, PHPStan, Psalm, complexidade, as suítes, mutação
+composer test-conformance # as regras da Especificação, lidas do código
 composer security         # validate, audit dos dois locks, varredura de segredos
 composer perf-cachegrind  # a lane data-structure-ops contra a baseline (Valgrind; ADR-002)
 ```

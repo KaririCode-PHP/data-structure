@@ -71,6 +71,7 @@
   "minimum-stability": "stable",
   "scripts": {
     "test": "kcode test",
+    "test-conformance": "kcode test --testsuite=conformance",
     "phpstan": "kcode run phpstan analyse --no-progress --memory-limit=1G",
     "psalm": "kcode run psalm --no-cache",
     "complexity": "kcode complexity src tools/complexity-baseline.json",
@@ -102,6 +103,7 @@
   },
   "scripts-descriptions": {
     "check": "Every gate of Spec §29.1 kcode runs: style, PHPStan, Psalm, complexity, tests, mutation",
+    "test-conformance": "Spec §29.2: the rules of the Specification, read from src/ and composer.json (composer test runs them too)",
     "security": "composer audit of the package and the toolchain, and the secret scan",
     "complexity": "Cyclomatic, nesting and parameter budgets against tools/complexity-baseline.json",
     "perf-audit": "Spec §13.3: loops whose cost grows with the square of their array",

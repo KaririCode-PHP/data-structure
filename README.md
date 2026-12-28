@@ -329,6 +329,7 @@ From the repository root:
 composer install          # runtime dependencies only
 kcode init                # the toolchain pinned in devkit.php, into .kcode/
 composer check            # style, PHPStan, Psalm, complexity, the suites, mutation
+composer test-conformance # the rules of the Specification, read from the code
 composer security         # validate, audit of both locks, secret scan
 composer perf-cachegrind  # the data-structure-ops lane against its baseline (Valgrind; ADR-002)
 ```
