@@ -13,6 +13,44 @@ use PHPUnit\Framework\TestCase;
 final class BinaryHeapTest extends TestCase
 {
     #[Test]
+    public function reviewPreservesHeapAfterComparisonFailure(): void
+    {
+        foreach (['poll', 'remove'] as $method) {
+            $heap = new BinaryHeap();
+            $switch = (object) ['fail' => false];
+            $items = [];
+            foreach ([1, 2, 3, 4] as $n) {
+                $item = new class ($n, $switch) implements Comparable {
+                    public function __construct(public int $n, private \stdClass $switch) {}
+
+                    public function compareTo(mixed $other): int
+                    {
+                        if ($this->switch->fail || ! $other instanceof self) {
+                            throw new \LogicException();
+                        }
+
+                        return $this->n <=> $other->n;
+                    }
+                };
+                $items[] = $item;
+                $heap->add($item);
+            }
+            $switch->fail = true;
+
+            try {
+                $method === 'poll' ? $heap->poll() : $heap->remove($items[0]);
+                self::fail('Expected comparison to throw');
+            } catch (\LogicException) {
+                $switch->fail = false;
+            }
+            self::assertSame(4, $heap->size());
+            foreach ($items as $item) {
+                self::assertSame($item, $heap->poll());
+            }
+        }
+    }
+
+    #[Test]
     public function theSmallestElementAddedComesFirst(): void
     {
         $heap = new BinaryHeap();
@@ -283,7 +321,6 @@ final class BinaryHeapTest extends TestCase
 
         $reflection = new \ReflectionClass($heap);
         $method = $reflection->getMethod('compare');
-        $method->setAccessible(true);
 
         $result1 = $method->invokeArgs($heap, [$element1, $element2]);
         $result2 = $method->invokeArgs($heap, [$element2, $element1]);
@@ -305,7 +342,6 @@ final class BinaryHeapTest extends TestCase
 
         $reflection = new \ReflectionClass($heap);
         $method = $reflection->getMethod('compare');
-        $method->setAccessible(true);
 
         $result1 = $method->invokeArgs($heap, [$element1, $element2]);
         $result2 = $method->invokeArgs($heap, [$element2, $element1]);

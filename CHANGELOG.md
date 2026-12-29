@@ -7,6 +7,10 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve heap order when a comparison throws.
+
 ### Documentation
 
 - The README, under *Compatibility*, and the new ADR-003 name what 2.1.0 does in
