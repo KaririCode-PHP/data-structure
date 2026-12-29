@@ -317,6 +317,14 @@ The ASVS requirements are mapped in [SECURITY.md](SECURITY.md); the records of e
 
 The 20 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
+2.1.0 makes three exceptions, to correct wrong results:
+
+- `HashMap` keeps a key object in memory until you remove its entry or clear the map, and `serialize()` writes the key objects too. It fails, with the exception of PHP itself, when one of them cannot be serialized, such as a closure or an object that holds one. 2.0.1 kept only the hash of a key object: `serialize()` never failed because of one, but a new object could find the entry of a key that was freed. For a map that you serialize, use integers or strings as keys ([Limits](#limits)).
+- A clone of a `TreeMap` or a `TreeSet` has its own entries. In 2.0.1 a write to one of the two also changed the other. Where two parts of your code should see the same entries, give both the same object. A subclass that declares `__clone()` has to make it public, or PHP refuses to load the class, and has to call `parent::__clone()`.
+- `BinaryHeap::insert()` adds the element, and the heap grows by one. In 2.0.1 the element replaced the one at that index. To replace an element, `remove()` it and `add()` the new one.
+
+They did not wait for 3.0, because until then a map could give the value of another key, and a write to a clone or `insert()` could lose entries ([ADR-003](docs/adr/ADR-003-each-structure-keeps-its-own-entries.md)).
+
 ## Development
 
 This package keeps no QA tools in `require-dev`. [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) installs PHPUnit, PHPStan, Psalm, PHP-CS-Fixer, Infection and the complexity rules, at the versions `devkit.php` pins, into `.kcode/` (git-ignored) the first time a command needs them.
@@ -338,7 +346,7 @@ Project overrides go in `devkit.php` (`kcode init --config` writes a template); 
 
 ## Documentation
 
-- [ADRs](docs/adr/): the decisions behind 2.0.0, one class per failure and the structures lane.
+- [ADRs](docs/adr/): the decisions behind 2.0.0, one class per failure and the structures lane, and behind 2.1.0, each structure keeps its own entries.
 - [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): the gates of this version.
 - [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): the gates of an earlier candidate of 2.1.0.
 - [DevKit 1.14.0 baseline](docs/quality/DEVKIT-1140-BASELINE.md): the measurements taken when the cognitive complexity checks changed.

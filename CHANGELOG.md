@@ -7,6 +7,16 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
+### Documentation
+
+- The README, under *Compatibility*, and the new ADR-003 name what 2.1.0 does in
+  another way than 2.0.1 as exceptions to the compatibility promise: `HashMap` keeps
+  its key objects, so `serialize()` fails when one cannot be serialized; a clone of a
+  `TreeMap` or a `TreeSet` has its own entries; and `BinaryHeap::insert()` replaces no
+  element.
+- SECURITY.md says why each runtime dependency is needed, where CI runs the audits,
+  and that the release has the SBOM.
+
 ## [2.1.0] — 2026-12-28
 
 ### Fixed
