@@ -63,10 +63,14 @@ limits or the owner-governed G6 provider evidence.
 
 ## Supply chain
 
-The runtime uses the KaririCode Contract and Exception packages. The
-`composer.lock` and `devkit.lock` files pin the dependency graph. Both are
-audited by the security gate; `composer sbom` writes its CycloneDX inventory.
-Releases use signed tags (§32.2).
+The runtime uses two packages: `kariricode/contract` (the interfaces of the
+collections and the exception families) and `kariricode/exception` (the bases of
+the exceptions). The `composer.lock` and `devkit.lock` files pin the dependency
+graph. Both are audited by the security gate, `composer security`, which CI runs
+on `main` and on every pull request to it. `composer sbom` writes its CycloneDX
+inventory, and since 2.1.0 the GitHub release has it as an asset. CI checks the
+SHA-256 of KaririCode DevKit before it runs, and pins every action by its full
+commit SHA. Releases use signed tags (§32.2).
 
 ## Risk-based remediation targets
 

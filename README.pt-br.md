@@ -319,6 +319,14 @@ Os requisitos da ASVS estão mapeados em [SECURITY.md](SECURITY.md); os registro
 
 Os 20 tipos públicos marcados com `@api` estão cobertos: dentro da 2.x, uma release não remove nem renomeia um tipo, um método público, uma propriedade pública, uma constante ou um caso de enum, e não muda uma assinatura de um jeito que quebre quem a chama (KaririCode Specification §32.3). O tipo marcado com `@internal` é implementação: outros pacotes não o usam, e ele pode mudar em qualquer release. Textos de mensagem, desempenho e formatos de cache ou serializados não fazem parte da promessa.
 
+A 2.1.0 faz três exceções, para corrigir resultados errados:
+
+- O `HashMap` mantém um objeto-chave na memória até você remover a entrada ou limpar o mapa, e `serialize()` grava também os objetos-chave. Ele falha, com a exceção do próprio PHP, quando um deles não pode ser serializado, como uma closure ou um objeto que guarda uma. A 2.0.1 guardava só o hash do objeto-chave: `serialize()` nunca falhava por causa de um, mas um objeto novo podia encontrar a entrada de uma chave já liberada. Num mapa que você serializa, use inteiros ou strings como chaves ([Limites](#limites)).
+- Um clone de `TreeMap` ou de `TreeSet` tem as suas próprias entradas. Na 2.0.1, uma escrita em um dos dois mudava também o outro. Se duas partes do seu código devem ver as mesmas entradas, dê às duas o mesmo objeto. Uma subclasse que declara `__clone()` precisa deixá-lo público, senão o PHP se recusa a carregar a classe, e precisa chamar `parent::__clone()`.
+- `BinaryHeap::insert()` acrescenta o elemento, e o heap cresce em um. Na 2.0.1 o elemento substituía o que estava naquele índice. Para trocar um elemento, tire-o com `remove()` e ponha o novo com `add()`.
+
+Elas não esperaram a 3.0, porque até lá um mapa podia dar o valor de outra chave, e uma escrita num clone ou um `insert()` podia perder entradas ([ADR-003](docs/adr/ADR-003-each-structure-keeps-its-own-entries.md)).
+
 ## Desenvolvimento
 
 Este pacote não mantém ferramentas de QA no `require-dev`. O [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) instala PHPUnit, PHPStan, Psalm, PHP-CS-Fixer, Infection e as regras de complexidade, nas versões que o `devkit.php` fixa, em `.kcode/` (ignorado pelo git) na primeira vez que um comando precisa deles.
@@ -340,7 +348,7 @@ Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo);
 
 ## Documentação
 
-- [ADRs](docs/adr/): as decisões da 2.0.0, uma classe por falha e a lane das estruturas.
+- [ADRs](docs/adr/): as decisões da 2.0.0, uma classe por falha e a lane das estruturas, e a da 2.1.0, cada estrutura guarda as suas próprias entradas.
 - [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): os gates desta versão.
 - [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates de um candidato anterior da 2.1.0.
 - [Baseline do DevKit 1.14.0](docs/quality/DEVKIT-1140-BASELINE.md): as medições feitas quando as verificações de complexidade cognitiva mudaram.
