@@ -138,7 +138,7 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
      *
      * @return array<array-key, mixed>
      */
-    public function getItems(): array
+    public function items(): array
     {
         $items = [];
         $this->inOrderTraversal($this->root, $items);
@@ -147,12 +147,26 @@ class TreeMap implements Map, IterableCollection, \IteratorAggregate
     }
 
     /**
+     * The entries, under the name they had before 2.2.0.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
+     * @throws InvalidKeyTypeException when a key cannot be an array key (an array or an object)
+     *
+     * @return array<array-key, mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->items();
+    }
+
+    /**
      * @return \Iterator<array-key, mixed>
      */
     #[\Override]
     public function getIterator(): \Iterator
     {
-        return new \ArrayIterator($this->getItems());
+        return new \ArrayIterator($this->items());
     }
 
     /**

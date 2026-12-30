@@ -164,7 +164,7 @@ final class TreeMapTest extends TestCase
     }
 
     #[Test]
-    public function getItems(): void
+    public function items(): void
     {
         $this->treeMap->put(10, 'ten');
         $this->treeMap->put(5, 'five');
@@ -176,7 +176,7 @@ final class TreeMapTest extends TestCase
             20 => 'twenty',
         ];
 
-        $this->assertSame($expectedItems, $this->treeMap->getItems());
+        $this->assertSame($expectedItems, $this->treeMap->items());
     }
 
     #[Test]
@@ -309,7 +309,7 @@ final class TreeMapTest extends TestCase
         }
 
         ksort($reference);
-        $this->assertSame($reference, $this->treeMap->getItems());
+        $this->assertSame($reference, $this->treeMap->items());
     }
 
     // Removing a node with two children whose successor is black moves a
@@ -360,12 +360,12 @@ final class TreeMapTest extends TestCase
 
     #[Test]
     #[Group('fail-closed')]
-    public function getItemsRejectsAKeyThatCannotBeAnArrayKey(): void
+    public function itemsRejectsAKeyThatCannotBeAnArrayKey(): void
     {
         $this->treeMap->put(new \stdClass(), 'object');
 
         try {
-            $this->treeMap->getItems();
+            $this->treeMap->items();
             self::fail('Expected InvalidKeyTypeException 5401');
         } catch (InvalidKeyTypeException $e) {
             self::assertSame('stdClass', $e->type);
@@ -374,17 +374,17 @@ final class TreeMapTest extends TestCase
     }
 
     #[Test]
-    public function getItemsConvertsScalarKeysAsArraysDo(): void
+    public function itemsConvertsScalarKeysAsArraysDo(): void
     {
         $this->treeMap->put(null, 'null');
         $this->treeMap->put(2.0, 'float');
         $this->treeMap->put('7', 'numeric string');
 
-        $this->assertSame(['' => 'null', 2 => 'float', 7 => 'numeric string'], $this->treeMap->getItems());
+        $this->assertSame(['' => 'null', 2 => 'float', 7 => 'numeric string'], $this->treeMap->items());
 
         $booleans = new TreeMap();
         $booleans->put(true, 'bool');
-        $this->assertSame([1 => 'bool'], $booleans->getItems());
+        $this->assertSame([1 => 'bool'], $booleans->items());
     }
 
     #[Test]
@@ -516,8 +516,8 @@ final class TreeMapTest extends TestCase
         $clone = clone $this->treeMap;
         $write($clone);
 
-        $this->assertNotSame($entries, $clone->getItems());
-        $this->assertSame($entries, $this->treeMap->getItems());
+        $this->assertNotSame($entries, $clone->items());
+        $this->assertSame($entries, $this->treeMap->items());
         $this->assertRedBlackTree();
     }
 
@@ -533,8 +533,8 @@ final class TreeMapTest extends TestCase
         $clone = clone $this->treeMap;
         $write($this->treeMap);
 
-        $this->assertNotSame($entries, $this->treeMap->getItems());
-        $this->assertSame($entries, $clone->getItems());
+        $this->assertNotSame($entries, $this->treeMap->items());
+        $this->assertSame($entries, $clone->items());
         $this->assertSame(20, $clone->size());
     }
 
@@ -561,7 +561,7 @@ final class TreeMapTest extends TestCase
         }
 
         ksort($reference);
-        $this->assertSame($reference, $this->treeMap->getItems());
+        $this->assertSame($reference, $this->treeMap->items());
     }
 
     #[Test]
@@ -570,9 +570,9 @@ final class TreeMapTest extends TestCase
         $clone = clone $this->treeMap;
         $clone->put(1, 'one');
 
-        $this->assertSame([1 => 'one'], $clone->getItems());
+        $this->assertSame([1 => 'one'], $clone->items());
         $this->assertSame(0, $this->treeMap->size());
-        $this->assertSame([], $this->treeMap->getItems());
+        $this->assertSame([], $this->treeMap->items());
     }
 
     // Keys and values are copied as PHP copies them: an object stays the same object.

@@ -42,7 +42,7 @@ class ArrayList implements Collection
     #[\Override]
     public function addAll(Collection $collection): void
     {
-        foreach ($collection->getItems() as $element) {
+        foreach ($this->elementsOf($collection) as $element) {
             $this->add($element);
         }
     }
@@ -76,12 +76,25 @@ class ArrayList implements Collection
     }
 
     /**
+     * The elements in insertion order.
+     *
      * @return array<int, mixed>
      */
-    #[\Override]
-    public function getItems(): array
+    public function items(): array
     {
         return $this->elements;
+    }
+
+    /**
+     * The elements, under the name that Contract 2.x declares.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
+     * @return array<int, mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->items();
     }
 
     #[\Override]
@@ -133,5 +146,21 @@ class ArrayList implements Collection
     private function isValidArrayKey(mixed $key): bool
     {
         return \is_int($key) || \is_string($key);
+    }
+
+    /**
+     * The elements of any collection: Contract 2.x promises getItems() and 3.0 promises items().
+     * The parameter is an object, so that the analysis does not depend on the installed Contract.
+     *
+     * @return array<array-key, mixed>
+     */
+    private function elementsOf(object $collection): array
+    {
+        $query = [$collection, \is_callable([$collection, 'getItems']) ? 'getItems' : 'items'];
+        // The analysers read only the installed Contract, and it declares one of the two names (E-077).
+        \assert(\is_callable($query));
+
+        /** @var array<array-key, mixed> each Contract returns an array here; the analysers do not type a call whose name is computed (E-077) */
+        return $query();
     }
 }

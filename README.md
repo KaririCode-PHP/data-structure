@@ -31,6 +31,7 @@ no running service.
 - [Usage](#usage)
 - [Limits](#limits)
 - [Errors](#errors)
+- [From getItems() to items()](#from-getitems-to-items)
 - [Upgrading from 1.x](#upgrading-from-1x)
 - [Conformance](#conformance)
 - [Compatibility](#compatibility)
@@ -83,7 +84,7 @@ values that expire, kariricode/cache.
 - **Set operations** — union, intersection and difference return a new set and
   leave both operands as they were.
 - **Reading it all** — the maps and the set work in `foreach`; the lists, queues,
-  stack, `TreeMap` and `TreeSet` give their values as an array with `getItems()`.
+  stack, `TreeMap` and `TreeSet` give their values as an array with `items()`.
 - **Queues that grow** — a queue or a deque takes an initial capacity (16 unless
   set) and doubles it when it is full.
 - **Nodes** — `LinkedList::find()` returns the list's node with its neighbours,
@@ -232,7 +233,7 @@ $granted->add("read");
 $needed = new TreeSet();
 $needed->add("write");
 $needed->add("read");
-assert($needed->difference($granted)->getItems() === ["write"]);
+assert($needed->difference($granted)->items() === ["write"]);
 ```
 
 ### ArrayStack Example
@@ -267,7 +268,7 @@ assert($deque->peekLast() === "First");
 - The structures live in one process and are not synchronized: nothing is saved, and nothing is shared between workers.
 - An empty queue, stack or heap and an absent map key give `null`. When you store `null` yourself, ask `isEmpty()` or `containsKey()` first.
 - `TreeMap` and `TreeSet` compare numeric strings as numbers, as PHP does: `"1"` and `"01"` are one key. Do not use them to keep such codes apart.
-- `TreeMap::getItems()` and `foreach` turn keys into PHP array keys: `1.2` and `1.7` become one entry. `keys()` and `values()` give every entry.
+- `TreeMap::items()` and `foreach` turn keys into PHP array keys: `1.2` and `1.7` become one entry. `keys()` and `values()` give every entry.
 - `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
 - `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map. Do not serialize a map with object keys: `serialize()` writes the key objects, their private data included, and fails on one that holds a closure; after `unserialize()` the hashes are stale, so a key object no longer finds its entry and an unrelated object can find it.
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
@@ -298,6 +299,16 @@ failure, and `$errorCode` is a `DsCode`.
 A message never repeats a key, an index or a value (E-047): the index, the
 capacity and the type of a key are typed data (`$index`, `$capacity`,
 `$type`).
+
+## From getItems() to items()
+
+Since 2.2.0, `ArrayList`, `LinkedList`, `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` and `TreeSet` give their elements with `items()`, the name that kariricode/contract 3.0 uses. `getItems()` is deprecated: it gives the same array, raises no notice and stays until 3.0.0 of this package removes it.
+
+- **You call `getItems()`:** call `items()`. PHPStan with `phpstan/phpstan-deprecation-rules`, and Psalm, report the calls that are left.
+- **Your code receives the `Collection` interface:** on Contract 2.x the interface declares only `getItems()`, so keep that call until you move to Contract 3.0, or ask for the concrete class.
+- **You extend a structure and override `getItems()`:** override `items()` instead. `getItems()` calls it, and so does the `foreach` of a `TreeMap`. If your subclass already has a method named `items()`, it must be public, take no required argument and return an array.
+
+The code works with Contract 2.x and 3.0. `composer.json` still asks for `^2.0`: a later release accepts `^3.0`, after Contract 3.0.0 is published and kariricode/exception accepts it too.
 
 ## Upgrading from 1.x
 

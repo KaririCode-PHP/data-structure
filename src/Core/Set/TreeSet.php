@@ -21,7 +21,7 @@ use KaririCode\DataStructure\Core\Map\TreeMap;
  * $set->add(2);
  * $set->add(1);
  * $set->add(1);
- * assert($set->getItems() === [1, 2]);
+ * assert($set->items() === [1, 2]);
  * ```
  *
  * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
@@ -138,9 +138,11 @@ class TreeSet implements Set, \IteratorAggregate
     }
 
     /**
+     * The elements in their sorted order.
+     *
      * @return list<mixed>
      */
-    public function getItems(): array
+    public function items(): array
     {
         $elements = [];
         foreach ($this as $item) {
@@ -148,5 +150,17 @@ class TreeSet implements Set, \IteratorAggregate
         }
 
         return $elements;
+    }
+
+    /**
+     * The elements, under the name they had before 2.2.0.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
+     * @return list<mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->items();
     }
 }
