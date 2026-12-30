@@ -244,9 +244,10 @@ class LinkedList implements Collection
     private function elementsOf(object $collection): array
     {
         $query = [$collection, \is_callable([$collection, 'getItems']) ? 'getItems' : 'items'];
+        // The analysers read only the installed Contract, and it declares one of the two names (E-077).
         \assert(\is_callable($query));
 
-        /** @var array<array-key, mixed> */
+        /** @var array<array-key, mixed> each Contract returns an array here; the analysers do not type a call whose name is computed (E-077) */
         return $query();
     }
 }
