@@ -55,7 +55,7 @@ class LinkedList implements Collection
     #[\Override]
     public function addAll(Collection $collection): void
     {
-        foreach ($collection->getItems() as $element) {
+        foreach ($this->elementsOf($collection) as $element) {
             $this->add($element);
         }
     }
@@ -120,10 +120,11 @@ class LinkedList implements Collection
     }
 
     /**
+     * The elements in insertion order.
+     *
      * @return list<mixed>
      */
-    #[\Override]
-    public function getItems(): array
+    public function items(): array
     {
         $items = [];
         $current = $this->head;
@@ -133,6 +134,18 @@ class LinkedList implements Collection
         }
 
         return $items;
+    }
+
+    /**
+     * The elements, under the name that Contract 2.x declares.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
+     * @return list<mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->items();
     }
 
     #[\Override]
@@ -220,5 +233,20 @@ class LinkedList implements Collection
         }
         $this->head = $newList->head;
         $this->tail = $newList->tail;
+    }
+
+    /**
+     * The elements of any collection: Contract 2.x promises getItems() and 3.0 promises items().
+     * The parameter is an object, so that the analysis does not depend on the installed Contract.
+     *
+     * @return array<array-key, mixed>
+     */
+    private function elementsOf(object $collection): array
+    {
+        $query = [$collection, \is_callable([$collection, 'getItems']) ? 'getItems' : 'items'];
+        \assert(\is_callable($query));
+
+        /** @var array<array-key, mixed> */
+        return $query();
     }
 }

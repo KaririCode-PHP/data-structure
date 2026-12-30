@@ -18,5 +18,15 @@
         <!-- The collections hold values of any type by design (mixed in the
              kariricode/contract interfaces), so moving one is a mixed assignment. -->
         <MixedAssignment errorLevel="suppress"/>
+        <!-- Contract 2.x declares Collection::getItems() and 3.0 declares items().
+             PHP refuses #[\Override] on the one that the installed version does
+             not declare, so neither has it. SpecConformanceTest lists the two
+             methods, and any other without the attribute fails there. -->
+        <MissingOverrideAttribute>
+            <errorLevel type="suppress">
+                <file name="src/Core/Collection/ArrayList.php"/>
+                <file name="src/Core/Collection/LinkedList.php"/>
+            </errorLevel>
+        </MissingOverrideAttribute>
     </issueHandlers>
 </psalm>

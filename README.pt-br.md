@@ -31,6 +31,7 @@ framework, sem extensão e sem serviço em execução.
 - [Uso](#uso)
 - [Limites](#limites)
 - [Erros](#erros)
+- [De getItems() para items()](#de-getitems-para-items)
 - [Atualizando da 1.x](#atualizando-da-1x)
 - [Conformidade](#conformidade)
 - [Compatibilidade](#compatibilidade)
@@ -83,7 +84,7 @@ kariricode/cache.
 - **Operações de conjunto** — união, interseção e diferença devolvem um conjunto novo e
   deixam os dois operandos como estavam.
 - **Ler tudo** — os mapas e o conjunto funcionam em `foreach`; as listas, as filas, a
-  pilha, o `TreeMap` e o `TreeSet` dão os valores num array com `getItems()`.
+  pilha, o `TreeMap` e o `TreeSet` dão os valores num array com `items()`.
 - **Filas que crescem** — uma fila ou um deque recebe a capacidade inicial (16, se você
   não a definir) e a dobra quando enche.
 - **Nós** — `LinkedList::find()` devolve o nó da lista com os seus vizinhos, e o pacote
@@ -234,7 +235,7 @@ $granted->add("read");
 $needed = new TreeSet();
 $needed->add("write");
 $needed->add("read");
-assert($needed->difference($granted)->getItems() === ["write"]);
+assert($needed->difference($granted)->items() === ["write"]);
 ```
 
 ### Exemplo de ArrayStack
@@ -269,7 +270,7 @@ assert($deque->peekLast() === "Primeiro");
 - As estruturas vivem num só processo e não são sincronizadas: nada é gravado e nada é compartilhado entre workers.
 - Uma fila, uma pilha ou um heap vazios e uma chave ausente no mapa dão `null`. Se você mesmo guarda `null`, pergunte antes a `isEmpty()` ou `containsKey()`.
 - `TreeMap` e `TreeSet` comparam strings numéricas como números, como o PHP faz: `"1"` e `"01"` são uma só chave. Não os use para distinguir códigos assim.
-- `TreeMap::getItems()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
+- `TreeMap::items()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
 - `TreeMap`, `TreeSet` e `BinaryHeap` usam a comparação do PHP para valores comuns; o heap também aceita objetos que implementam `Comparable`. Use uma ordenação consistente e não misture domínios de chave incompatíveis.
 - O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa. Não serialize um mapa com chaves que são objetos: `serialize()` grava os objetos-chave, com os dados privados deles, e falha se um deles guarda uma closure; depois de `unserialize()` os hashes estão vencidos, então um objeto-chave não encontra mais a sua entrada e um objeto qualquer pode encontrá-la.
 - As chaves de `ArrayList` são ints ou strings; qualquer outro tipo de chave é recusado em tempo de execução.
@@ -300,6 +301,16 @@ do pacote; nenhuma cabe a quem fez a requisição corrigir.
 Nenhuma mensagem repete uma chave, um índice ou um valor (E-047): o índice,
 a capacidade e o tipo da chave são dados tipados (`$index`, `$capacity`,
 `$type`).
+
+## De getItems() para items()
+
+Desde a 2.2.0, `ArrayList`, `LinkedList`, `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` e `TreeSet` dão os seus elementos com `items()`, o nome que o kariricode/contract 3.0 usa. `getItems()` está depreciado: devolve o mesmo array, não gera aviso e fica até a 3.0.0 deste pacote removê-lo.
+
+- **Você chama `getItems()`:** chame `items()`. O PHPStan com `phpstan/phpstan-deprecation-rules` e o Psalm apontam as chamadas que restam.
+- **O seu código recebe a interface `Collection`:** no Contract 2.x a interface só declara `getItems()`; mantenha essa chamada até passar para o Contract 3.0, ou peça a classe concreta.
+- **Você estende uma estrutura e sobrescreve `getItems()`:** sobrescreva `items()`. `getItems()` o chama, e o `foreach` de um `TreeMap` também. Se a sua subclasse já tem um método chamado `items()`, ele precisa ser público, não exigir argumento e devolver um array.
+
+O código funciona com o Contract 2.x e o 3.0. O `composer.json` ainda pede `^2.0`: uma versão posterior aceita `^3.0`, depois que o Contract 3.0.0 for publicado e o kariricode/exception também o aceitar.
 
 ## Atualizando da 1.x
 

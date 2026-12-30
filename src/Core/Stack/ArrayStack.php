@@ -76,10 +76,24 @@ class ArrayStack implements Stack
     }
 
     /**
+     * The elements, the last one pushed first.
+     *
+     * @return list<mixed>
+     */
+    public function items(): array
+    {
+        return array_reverse($this->elements);
+    }
+
+    /**
+     * The elements, under the name they had before 2.2.0.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
      * @return list<mixed>
      */
     public function getItems(): array
     {
-        return array_reverse($this->elements);
+        return $this->items();
     }
 }

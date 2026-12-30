@@ -20,7 +20,7 @@ final class ArrayDequeTest extends TestCase
         $deque->add(3);
 
         $this->assertSame(1, $deque->peek());
-        $this->assertSame([1, 2, 3], $deque->getItems());
+        $this->assertSame([1, 2, 3], $deque->items());
     }
 
     #[Test]
@@ -243,13 +243,13 @@ final class ArrayDequeTest extends TestCase
     }
 
     #[Test]
-    public function getItemsReturnsAllElementsInCorrectOrder(): void
+    public function itemsReturnsAllElementsInCorrectOrder(): void
     {
         $deque = new ArrayDeque();
         $deque->enqueue(1);
         $deque->enqueue(2);
         $deque->enqueue(3);
-        $this->assertSame([1, 2, 3], $deque->getItems());
+        $this->assertSame([1, 2, 3], $deque->items());
     }
 
     #[Test]
@@ -261,16 +261,16 @@ final class ArrayDequeTest extends TestCase
         $deque->enqueue(3);
         $this->assertTrue($deque->remove(2));
         $this->assertFalse($deque->remove(4));
-        $this->assertSame([1, 3], $deque->getItems());
+        $this->assertSame([1, 3], $deque->items());
     }
 
     #[Test]
-    public function getItems(): void
+    public function items(): void
     {
         $deque = new ArrayDeque();
         $deque->enqueue(1);
         $deque->enqueue(2);
         $deque->enqueue(3);
-        $this->assertSame([1, 2, 3], $deque->getItems());
+        $this->assertSame([1, 2, 3], $deque->items());
     }
 }

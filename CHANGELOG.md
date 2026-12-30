@@ -17,6 +17,29 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 - SECURITY.md says why each runtime dependency is needed, where CI runs the audits,
   and that the release has the SBOM.
 
+### Added
+
+- `items()` in every structure that has `getItems()`: `ArrayList`, `LinkedList`,
+  `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` and `TreeSet`. It is the name
+  that `Structural\Collection` has in kariricode/contract 3.0.
+
+### Deprecated
+
+- `getItems()` of the same structures: use `items()`. It gives the same array, raises
+  no notice at run time, and stays until 3.0.0.
+
+  **Upgrade note:** replace the calls to `getItems()`. A subclass that overrides
+  `getItems()` overrides `items()` instead: the `foreach` of a `TreeMap` now reads
+  `items()`. A subclass that already has a method named `items()` needs a signature
+  that fits the new one. See
+  [From getItems() to items()](README.md#from-getitems-to-items).
+
+### Changed
+
+- The code works with kariricode/contract 2.x and 3.0: `addAll()` reads a collection
+  that has either name. The constraint stays `^2.0` until Contract 3.0.0 is published
+  and kariricode/exception, which asks for `^2.14.1`, accepts it.
+
 ## [2.1.0] — 2026-12-28
 
 ### Fixed
