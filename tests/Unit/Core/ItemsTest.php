@@ -13,6 +13,7 @@ use KaririCode\DataStructure\Core\Queue\ArrayQueue;
 use KaririCode\DataStructure\Core\Queue\CircularArrayQueue;
 use KaririCode\DataStructure\Core\Set\TreeSet;
 use KaririCode\DataStructure\Core\Stack\ArrayStack;
+use KaririCode\DataStructure\Tests\Fixture\CollectionWithBothNames;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -93,30 +94,17 @@ final class ItemsTest extends TestCase
         self::assertSame(['b', 'a'], $list->items());
     }
 
-    /**
-     * Contract 2.x cannot type a collection without getItems(), so the test
-     * calls the step of addAll() that reads the other collection.
-     */
     #[Test]
     #[DataProvider('lists')]
-    public function aCollectionOfContract3IsReadThroughItems(ArrayList|LinkedList $list): void
+    public function addAllReadsOnlyTheNameOfTheInstalledContractFromACollectionThatHasBoth(ArrayList|LinkedList $list): void
     {
-        $other = new class () {
-            /**
-             * @return list<string>
-             */
-            public function items(): array
-            {
-                return ['b', 'a'];
-            }
+        $other = self::createStub(CollectionWithBothNames::class);
+        $other->method('items')->willReturn(['items']);
+        $other->method('getItems')->willReturn(['getItems']);
 
-            private function getItems(): never
-            {
-                throw new \LogicException('not a query of the collection');
-            }
-        };
+        $list->addAll($other);
 
-        self::assertSame(['b', 'a'], new \ReflectionMethod($list, 'elementsOf')->invoke($list, $other));
+        self::assertSame([method_exists(Collection::class, 'items') ? 'items' : 'getItems'], $list->items());
     }
 
     #[Test]

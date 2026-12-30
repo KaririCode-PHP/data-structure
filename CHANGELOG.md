@@ -38,8 +38,12 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
   **Upgrade note:** replace the calls to `getItems()`. A subclass that overrides
   `getItems()` overrides `items()` instead: the `foreach` of a `TreeMap` now reads
-  `items()`. A subclass that already has a method named `items()` needs a signature
-  that fits the new one. See
+  `items()`. A subclass that already has a method named `items()` has to make it
+  public and not static, with the return type `array` and no required argument, or PHP
+  refuses to load the class. The method also has to give every element, because
+  `getItems()`, `addAll()` and the `foreach` of a `TreeMap` now read it, and to get them
+  from `parent::items()`: one that calls `getItems()`, which worked in 2.1.0, calls
+  itself until PHP stops with a fatal error. See
   [From getItems() to items()](README.md#from-getitems-to-items).
 
 ### Documentation

@@ -308,7 +308,8 @@ Desde a 2.2.0, `ArrayList`, `LinkedList`, `ArrayStack`, `ArrayQueue`, `ArrayDequ
 
 - **Você chama `getItems()`:** chame `items()`. O PHPStan com `phpstan/phpstan-deprecation-rules` e o Psalm apontam as chamadas que restam.
 - **O seu código recebe a interface `Collection`:** no Contract 2.x a interface só declara `getItems()`; mantenha essa chamada até passar para o Contract 3.0, ou peça a classe concreta.
-- **Você estende uma estrutura e sobrescreve `getItems()`:** sobrescreva `items()`. `getItems()` o chama, e o `foreach` de um `TreeMap` também. Se a sua subclasse já tem um método chamado `items()`, ele precisa ser público, não exigir argumento e devolver um array.
+- **Você estende uma estrutura e sobrescreve `getItems()`:** sobrescreva `items()`. `getItems()` o chama, e o `foreach` de um `TreeMap` também.
+- **A sua subclasse já tem um método chamado `items()`:** ele precisa ser público e não estático, declarar o tipo de retorno `array` e não exigir argumento, senão o PHP se recusa a carregar a classe. Precisa também dar todos os elementos, porque `getItems()`, `addAll()` e o `foreach` de um `TreeMap` agora o leem, e tirá-los de `parent::items()`. Um que chama `getItems()`, o que funcionava na 2.1.0, chama a si mesmo até o PHP parar com um erro fatal.
 
 Este pacote aceita o Contract 2.x e o 3.0. Com o Contract 3.0, o Composer instala o kariricode/exception 3.1 ou posterior, a primeira versão que o aceita. Se o seu código implementa ou chama as interfaces do Contract, exija no seu `composer.json` a versão major de que ele precisa.
 
