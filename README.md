@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%201-blue)](SECURITY.md)
-[![Spec](https://img.shields.io/badge/Spec-4.11.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.11.0)
+[![Spec](https://img.shields.io/badge/Spec-4.12.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.12.0)
 
 Lists, stacks, queues, maps, sets and heaps for PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap and more.
 
@@ -97,7 +97,7 @@ values that expire, kariricode/cache.
 ## Requirements
 
 - PHP ^8.4
-- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0 || ^3.0
 - [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^3.0
 
 ## Installation
@@ -308,7 +308,7 @@ Since 2.2.0, `ArrayList`, `LinkedList`, `ArrayStack`, `ArrayQueue`, `ArrayDeque`
 - **Your code receives the `Collection` interface:** on Contract 2.x the interface declares only `getItems()`, so keep that call until you move to Contract 3.0, or ask for the concrete class.
 - **You extend a structure and override `getItems()`:** override `items()` instead. `getItems()` calls it, and so does the `foreach` of a `TreeMap`. If your subclass already has a method named `items()`, it must be public, take no required argument and return an array.
 
-The code works with Contract 2.x and 3.0. `composer.json` still asks for `^2.0`: a later release accepts `^3.0`, after Contract 3.0.0 is published and kariricode/exception accepts it too.
+This package accepts Contract 2.x and 3.0. With Contract 3.0, Composer installs kariricode/exception 3.1 or later, the first release that accepts it. If your own code implements or calls the interfaces of Contract, require the major version you need in your `composer.json`.
 
 ## Upgrading from 1.x
 
@@ -320,7 +320,7 @@ The code works with Contract 2.x and 3.0. `composer.json` still asks for `^2.0`:
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.11.0, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md).
+This revision declares KaririCode Specification 4.12.0, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V4120-COMPLIANCE](docs/quality/QD-V4120-COMPLIANCE.md).
 
 The ASVS requirements are mapped in [SECURITY.md](SECURITY.md); the records of earlier versions are in [docs/quality](docs/quality).
 
@@ -358,7 +358,8 @@ Project overrides go in `devkit.php` (`kcode init --config` writes a template); 
 ## Documentation
 
 - [ADRs](docs/adr/): the decisions behind 2.0.0, one class per failure and the structures lane, and behind 2.1.0, each structure keeps its own entries.
-- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): the gates of this version.
+- [QD-V4120-COMPLIANCE: kariricode/data-structure 2.2.0](docs/quality/QD-V4120-COMPLIANCE.md): the gates of this version.
+- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): the gates of 2.1.0.
 - [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): the gates of an earlier candidate of 2.1.0.
 - [DevKit 1.14.0 baseline](docs/quality/DEVKIT-1140-BASELINE.md): the measurements taken when the cognitive complexity checks changed.
 - [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): the gates of Specification 4.8.1, measured in CI.

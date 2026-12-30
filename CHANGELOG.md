@@ -7,21 +7,29 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 ## [Unreleased]
 
-### Documentation
-
-- The README, under *Compatibility*, and the new ADR-003 name what 2.1.0 does in
-  another way than 2.0.1 as exceptions to the compatibility promise: `HashMap` keeps
-  its key objects, so `serialize()` fails when one cannot be serialized; a clone of a
-  `TreeMap` or a `TreeSet` has its own entries; and `BinaryHeap::insert()` replaces no
-  element.
-- SECURITY.md says why each runtime dependency is needed, where CI runs the audits,
-  and that the release has the SBOM.
+## [2.2.0] — 2026-12-30
 
 ### Added
 
 - `items()` in every structure that has `getItems()`: `ArrayList`, `LinkedList`,
   `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` and `TreeSet`. It is the name
   that `Structural\Collection` has in kariricode/contract 3.0.
+- The package accepts kariricode/contract 3.0 next to 2.x: the constraint is
+  `^2.0 || ^3.0`, and `addAll()` reads a collection that has either name. With
+  Contract 3.0, Composer installs kariricode/exception 3.1 or later, the first
+  release that accepts it.
+
+  **Upgrade note:** Composer may now install Contract 3.0, which removes 25 types
+  and renames four queries. If your own code implements or calls the interfaces of
+  kariricode/contract, require the major version you need in your `composer.json`,
+  for example `"kariricode/contract": "^2.18"`. The steps to move are in
+  [Upgrade to Contract 3.0](https://github.com/KaririCode-PHP/contract/blob/v2.18.0/README.md#upgrade-to-contract-30).
+
+### Changed
+
+- The package declares KaririCode Specification 4.12.0 (`extra.kariricode.spec`),
+  and its quality record is
+  [QD-V4120-COMPLIANCE](docs/quality/QD-V4120-COMPLIANCE.md).
 
 ### Deprecated
 
@@ -34,11 +42,15 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
   that fits the new one. See
   [From getItems() to items()](README.md#from-getitems-to-items).
 
-### Changed
+### Documentation
 
-- The code works with kariricode/contract 2.x and 3.0: `addAll()` reads a collection
-  that has either name. The constraint stays `^2.0` until Contract 3.0.0 is published
-  and kariricode/exception, which asks for `^2.14.1`, accepts it.
+- The README, under *Compatibility*, and the new ADR-003 name what 2.1.0 does in
+  another way than 2.0.1 as exceptions to the compatibility promise: `HashMap` keeps
+  its key objects, so `serialize()` fails when one cannot be serialized; a clone of a
+  `TreeMap` or a `TreeSet` has its own entries; and `BinaryHeap::insert()` replaces no
+  element.
+- SECURITY.md says why each runtime dependency is needed, where CI runs the audits,
+  and that the release has the SBOM.
 
 ## [2.1.0] — 2026-12-28
 
