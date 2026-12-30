@@ -108,7 +108,8 @@ final class ItemsTest extends TestCase
     }
 
     #[Test]
-    public function addAllKeepsTheItemsOfASubclassThatOverridesTheDeprecatedName(): void
+    #[DataProvider('lists')]
+    public function addAllKeepsTheItemsOfASubclassThatOverridesTheDeprecatedName(ArrayList|LinkedList $list): void
     {
         $other = new class () extends ArrayList {
             #[\Override]
@@ -118,7 +119,6 @@ final class ItemsTest extends TestCase
             }
         };
         $other->add('a');
-        $list = new LinkedList();
 
         $list->addAll($other);
 
