@@ -236,14 +236,19 @@ class LinkedList implements Collection
     }
 
     /**
-     * The elements of any collection: Contract 2.x promises getItems() and 3.0 promises items().
+     * The elements of any collection, read through the name that the installed Contract declares: getItems()
+     * in 2.x, items() in 3.0. The class of the collection may use the other name for something else.
+     * A list of this package is read through getItems(), which calls items(), so an override of either counts.
      * The parameter is an object, so that the analysis does not depend on the installed Contract.
      *
      * @return array<array-key, mixed>
      */
     private function elementsOf(object $collection): array
     {
-        $query = [$collection, \is_callable([$collection, 'getItems']) ? 'getItems' : 'items'];
+        $ownList = $collection instanceof ArrayList || $collection instanceof LinkedList;
+        // An analyser reads one Contract, so it takes method_exists() for always true or always false.
+        $declaresItems = \in_array('items', get_class_methods(Collection::class), true);
+        $query = [$collection, $declaresItems && ! $ownList ? 'items' : 'getItems'];
         // The analysers read only the installed Contract, and it declares one of the two names (E-077).
         \assert(\is_callable($query));
 
