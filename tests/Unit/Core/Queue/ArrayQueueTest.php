@@ -27,7 +27,7 @@ final class ArrayQueueTest extends TestCase
         $this->queue->add(3);
 
         $this->assertSame(1, $this->queue->peek());
-        $this->assertSame([1, 2, 3], $this->queue->getItems());
+        $this->assertSame([1, 2, 3], $this->queue->items());
     }
 
     #[Test]
@@ -39,7 +39,7 @@ final class ArrayQueueTest extends TestCase
 
         $this->assertSame(1, $this->queue->removeFirst());
         $this->assertSame(2, $this->queue->peek());
-        $this->assertSame([2, 3], $this->queue->getItems());
+        $this->assertSame([2, 3], $this->queue->items());
     }
 
     #[Test]
@@ -162,13 +162,13 @@ final class ArrayQueueTest extends TestCase
     }
 
     #[Test]
-    public function getItemsReturnsAllElementsInCorrectOrder(): void
+    public function itemsReturnsAllElementsInCorrectOrder(): void
     {
         $queue = new ArrayQueue();
         $queue->enqueue(1);
         $queue->enqueue(2);
         $queue->enqueue(3);
-        $this->assertSame([1, 2, 3], $queue->getItems());
+        $this->assertSame([1, 2, 3], $queue->items());
     }
 
     #[Test]
@@ -180,17 +180,17 @@ final class ArrayQueueTest extends TestCase
         $queue->enqueue(3);
         $this->assertTrue($queue->remove(2));
         $this->assertFalse($queue->remove(4));
-        $this->assertSame([1, 3], $queue->getItems());
+        $this->assertSame([1, 3], $queue->items());
     }
 
     #[Test]
-    public function getItems(): void
+    public function items(): void
     {
         $queue = new ArrayQueue();
         $queue->enqueue(1);
         $queue->enqueue(2);
         $queue->enqueue(3);
-        $this->assertSame([1, 2, 3], $queue->getItems());
+        $this->assertSame([1, 2, 3], $queue->items());
     }
 
     // A capacity of 0 used to fail on the first enqueue with a division by
@@ -212,7 +212,7 @@ final class ArrayQueueTest extends TestCase
         $queue->enqueue('b');
         $queue->enqueue('c');
 
-        $this->assertSame(['a', 'b', 'c'], $queue->getItems());
+        $this->assertSame(['a', 'b', 'c'], $queue->items());
         $this->assertSame('a', $queue->dequeue());
     }
 

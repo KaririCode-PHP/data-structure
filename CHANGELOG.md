@@ -11,6 +11,45 @@ described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-s
 
 - Preserve heap order when a comparison throws.
 
+## [2.2.0] — 2026-12-30
+
+### Added
+
+- `items()` in every structure that has `getItems()`: `ArrayList`, `LinkedList`,
+  `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` and `TreeSet`. It is the name
+  that `Structural\Collection` has in kariricode/contract 3.0.
+- The package accepts kariricode/contract 3.0 next to 2.x: the constraint is
+  `^2.0 || ^3.0`, and `addAll()` reads a collection that has either name. With
+  Contract 3.0, Composer installs kariricode/exception 3.1 or later, the first
+  release that accepts it.
+
+  **Upgrade note:** Composer may now install Contract 3.0, which removes 25 types
+  and renames four queries. If your own code implements or calls the interfaces of
+  kariricode/contract, require the major version you need in your `composer.json`,
+  for example `"kariricode/contract": "^2.18"`. The steps to move are in
+  [Upgrade to Contract 3.0](https://github.com/KaririCode-PHP/contract/blob/v2.18.0/README.md#upgrade-to-contract-30).
+
+### Changed
+
+- The package declares KaririCode Specification 4.12.0 (`extra.kariricode.spec`),
+  and its quality record is
+  [QD-V4120-COMPLIANCE](docs/quality/QD-V4120-COMPLIANCE.md).
+
+### Deprecated
+
+- `getItems()` of the same structures: use `items()`. It gives the same array, raises
+  no notice at run time, and stays until 3.0.0.
+
+  **Upgrade note:** replace the calls to `getItems()`. A subclass that overrides
+  `getItems()` overrides `items()` instead: the `foreach` of a `TreeMap` now reads
+  `items()`. A subclass that already has a method named `items()` has to make it
+  public and not static, with the return type `array` and no required argument, or PHP
+  refuses to load the class. The method also has to give every element, because
+  `getItems()`, `addAll()` and the `foreach` of a `TreeMap` now read it, and to get them
+  from `parent::items()`: one that calls `getItems()`, which worked in 2.1.0, calls
+  itself until PHP stops with a fatal error. See
+  [From getItems() to items()](README.md#from-getitems-to-items).
+
 ### Documentation
 
 - The README, under *Compatibility*, and the new ADR-003 name what 2.1.0 does in

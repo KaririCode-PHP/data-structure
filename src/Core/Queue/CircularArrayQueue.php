@@ -20,7 +20,7 @@ use KaririCode\DataStructure\Exception\InvalidCapacityException;
  * $queue = new \KaririCode\DataStructure\Core\Queue\ArrayQueue(1);
  * $queue->enqueue('first');
  * $queue->enqueue('second');
- * assert($queue->getItems() === ['first', 'second']);
+ * assert($queue->items() === ['first', 'second']);
  * ```
  *
  * References: ADR-002 (the structures lane); SECURITY.md (caller boundary).
@@ -124,9 +124,11 @@ abstract class CircularArrayQueue implements Queue
     }
 
     /**
+     * The elements from the front to the rear.
+     *
      * @return list<mixed>
      */
-    public function getItems(): array
+    public function items(): array
     {
         $items = [];
         for ($i = 0; $i < $this->size; ++$i) {
@@ -134,6 +136,18 @@ abstract class CircularArrayQueue implements Queue
         }
 
         return $items;
+    }
+
+    /**
+     * The elements, under the name they had before 2.2.0.
+     *
+     * @deprecated 2.2.0 Use items().
+     *
+     * @return list<mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->items();
     }
 
     #[\Override]

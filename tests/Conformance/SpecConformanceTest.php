@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KaririCode\DataStructure\Tests\Conformance;
 
 use FilesystemIterator;
+use KaririCode\Contract\DataStructure\Structural\Collection;
 use KaririCode\Contract\Exception\Configuration;
 use KaririCode\DataStructure\Exception\DataStructureException;
 use KaririCode\DataStructure\Exception\DsCode;
@@ -78,12 +79,20 @@ final class SpecConformanceTest extends TestCase
         'Core\\Tree\\TreeNode::$value',
     ];
 
-    /** Accessors that no interface asks for: the structures outside Collection offer its getItems() too. Renaming an `@api` method waits for the next major release. */
+    /** The accessors, all deprecated in 2.2.0 for items(). The next major release removes them (§32.3). */
     private const array GETTERS_UNTIL_NEXT_MAJOR = [
+        'Core\\Collection\\ArrayList::getItems',
+        'Core\\Collection\\LinkedList::getItems',
         'Core\\Map\\TreeMap::getItems',
         'Core\\Queue\\CircularArrayQueue::getItems',
         'Core\\Set\\TreeSet::getItems',
         'Core\\Stack\\ArrayStack::getItems',
+    ];
+
+    /** The query of Collection that only one major version of Contract declares: getItems() in 2.x, items() in 3.0. PHP refuses `#[\Override]` on it with the other version. */
+    private const array UNMARKED_WHILE_TWO_CONTRACTS_FIT = [
+        'Core\\Collection\\ArrayList::',
+        'Core\\Collection\\LinkedList::',
     ];
 
     /** Mutators of the nodes, which keep the two directions of a link equal; same reason. */
@@ -165,7 +174,7 @@ final class SpecConformanceTest extends TestCase
     {
         $getters = self::violations(static fn (ReflectionClass $type): array => self::methodsNamed(
             $type,
-            static fn (ReflectionMethod $method): bool => preg_match('/\Aget[A-Z]/', $method->getName()) === 1 && $method->getNumberOfParameters() === 0 && ! self::isImposed($method),
+            static fn (ReflectionMethod $method): bool => preg_match('/\Aget[A-Z]/', $method->getName()) === 1 && $method->getNumberOfParameters() === 0 && ($method->getName() === 'getItems' || ! self::isImposed($method)),
         ));
         $setters = self::violations(static fn (ReflectionClass $type): array => self::methodsNamed(
             $type,
@@ -174,6 +183,19 @@ final class SpecConformanceTest extends TestCase
 
         self::assertSame(self::GETTERS_UNTIL_NEXT_MAJOR, $getters);
         self::assertSame(self::SETTERS_UNTIL_NEXT_MAJOR, $setters);
+    }
+
+    #[Test]
+    public function eachDeprecatedAccessorNamesItsVersionAndItsReplacement(): void
+    {
+        foreach (self::GETTERS_UNTIL_NEXT_MAJOR as $getter) {
+            [$type, $name] = explode('::', $getter);
+            $method = new ReflectionMethod(self::PACKAGE . $type, $name);
+
+            self::assertStringContainsString("\n     * @deprecated 2.2.0 Use items().\n", (string) $method->getDocComment(), $getter);
+            self::assertSame([], $method->getAttributes(\Deprecated::class), $getter . ': a deprecation raises no notice at run time');
+            self::assertTrue($method->getDeclaringClass()->getMethod('items')->isPublic(), $getter);
+        }
     }
 
     #[Test]
@@ -231,7 +253,10 @@ final class SpecConformanceTest extends TestCase
     #[Test]
     public function constantsAreTypedAndImplementedMethodsAreMarked(): void
     {
-        self::assertSame([], self::violations(static function (ReflectionClass $type): array {
+        $query = method_exists(Collection::class, 'items') ? 'items' : 'getItems';
+        $unmarked = array_map(static fn (string $type): string => $type . $query, self::UNMARKED_WHILE_TWO_CONTRACTS_FIT);
+
+        self::assertSame($unmarked, self::violations(static function (ReflectionClass $type): array {
             $found = self::methodsNamed($type, static fn (ReflectionMethod $method): bool => ! $type->isInterface() && self::isImposed($method) && $method->getAttributes(\Override::class) === []);
 
             foreach ($type->getReflectionConstants() as $constant) {

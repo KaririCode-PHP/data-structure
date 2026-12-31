@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformidade)
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%201-blue)](SECURITY.md)
-[![Spec](https://img.shields.io/badge/Spec-4.11.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.11.0)
+[![Spec](https://img.shields.io/badge/Spec-4.12.0-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.12.0)
 
 Listas, pilhas, filas, mapas, conjuntos e heaps para PHP: ArrayList, LinkedList, BinaryHeap, HashMap, TreeMap e mais.
 
@@ -31,6 +31,7 @@ framework, sem extensão e sem serviço em execução.
 - [Uso](#uso)
 - [Limites](#limites)
 - [Erros](#erros)
+- [De getItems() para items()](#de-getitems-para-items)
 - [Atualizando da 1.x](#atualizando-da-1x)
 - [Conformidade](#conformidade)
 - [Compatibilidade](#compatibilidade)
@@ -83,7 +84,7 @@ kariricode/cache.
 - **Operações de conjunto** — união, interseção e diferença devolvem um conjunto novo e
   deixam os dois operandos como estavam.
 - **Ler tudo** — os mapas e o conjunto funcionam em `foreach`; as listas, as filas, a
-  pilha, o `TreeMap` e o `TreeSet` dão os valores num array com `getItems()`.
+  pilha, o `TreeMap` e o `TreeSet` dão os valores num array com `items()`.
 - **Filas que crescem** — uma fila ou um deque recebe a capacidade inicial (16, se você
   não a definir) e a dobra quando enche.
 - **Nós** — `LinkedList::find()` devolve o nó da lista com os seus vizinhos, e o pacote
@@ -96,7 +97,7 @@ kariricode/cache.
 ## Requisitos
 
 - PHP ^8.4
-- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.0 || ^3.0
 - [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^3.0
 
 ## Instalação
@@ -234,7 +235,7 @@ $granted->add("read");
 $needed = new TreeSet();
 $needed->add("write");
 $needed->add("read");
-assert($needed->difference($granted)->getItems() === ["write"]);
+assert($needed->difference($granted)->items() === ["write"]);
 ```
 
 ### Exemplo de ArrayStack
@@ -269,7 +270,7 @@ assert($deque->peekLast() === "Primeiro");
 - As estruturas vivem num só processo e não são sincronizadas: nada é gravado e nada é compartilhado entre workers.
 - Uma fila, uma pilha ou um heap vazios e uma chave ausente no mapa dão `null`. Se você mesmo guarda `null`, pergunte antes a `isEmpty()` ou `containsKey()`.
 - `TreeMap` e `TreeSet` comparam strings numéricas como números, como o PHP faz: `"1"` e `"01"` são uma só chave. Não os use para distinguir códigos assim.
-- `TreeMap::getItems()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
+- `TreeMap::items()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
 - `TreeMap`, `TreeSet` e `BinaryHeap` usam a comparação do PHP para valores comuns; o heap também aceita objetos que implementam `Comparable`. Use uma ordenação consistente e não misture domínios de chave incompatíveis.
 - O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa. Não serialize um mapa com chaves que são objetos: `serialize()` grava os objetos-chave, com os dados privados deles, e falha se um deles guarda uma closure; depois de `unserialize()` os hashes estão vencidos, então um objeto-chave não encontra mais a sua entrada e um objeto qualquer pode encontrá-la.
 - As chaves de `ArrayList` são ints ou strings; qualquer outro tipo de chave é recusado em tempo de execução.
@@ -301,6 +302,17 @@ Nenhuma mensagem repete uma chave, um índice ou um valor (E-047): o índice,
 a capacidade e o tipo da chave são dados tipados (`$index`, `$capacity`,
 `$type`).
 
+## De getItems() para items()
+
+Desde a 2.2.0, `ArrayList`, `LinkedList`, `ArrayStack`, `ArrayQueue`, `ArrayDeque`, `TreeMap` e `TreeSet` dão os seus elementos com `items()`, o nome que o kariricode/contract 3.0 usa. `getItems()` está depreciado: devolve o mesmo array, não gera aviso e fica até a 3.0.0 deste pacote removê-lo.
+
+- **Você chama `getItems()`:** chame `items()`. O PHPStan com `phpstan/phpstan-deprecation-rules` e o Psalm apontam as chamadas que restam.
+- **O seu código recebe a interface `Collection`:** no Contract 2.x a interface só declara `getItems()`; mantenha essa chamada até passar para o Contract 3.0, ou peça a classe concreta.
+- **Você estende uma estrutura e sobrescreve `getItems()`:** sobrescreva `items()`. `getItems()` o chama, e o `foreach` de um `TreeMap` também.
+- **A sua subclasse já tem um método chamado `items()`:** ele precisa ser público e não estático, declarar o tipo de retorno `array` e não exigir argumento, senão o PHP se recusa a carregar a classe. Precisa também dar todos os elementos, porque `getItems()`, `addAll()` e o `foreach` de um `TreeMap` agora o leem, e tirá-los de `parent::items()`. Um que chama `getItems()`, o que funcionava na 2.1.0, chama a si mesmo até o PHP parar com um erro fatal.
+
+Este pacote aceita o Contract 2.x e o 3.0. Com o Contract 3.0, o Composer instala o kariricode/exception 3.1 ou posterior, a primeira versão que o aceita. Se o seu código implementa ou chama as interfaces do Contract, exija no seu `composer.json` a versão major de que ele precisa.
+
 ## Atualizando da 1.x
 
 - As estruturas passam para `Core/` (Spec §31): `KaririCode\DataStructure\Collection\` vira `KaririCode\DataStructure\Core\Collection\`, e o mesmo vale para `Heap`, `Map`, `Queue`, `Set`, `Stack` e `Tree`; `KaririCode\DataStructure\Node` vira `KaririCode\DataStructure\Core\Collection\Node`.
@@ -311,7 +323,7 @@ a capacidade e o tipo da chave são dados tipados (`$index`, `$capacity`,
 
 ## Conformidade
 
-Esta revisão declara a KaririCode Specification 4.11.0, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade é o [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md).
+Esta revisão declara a KaririCode Specification 4.12.0, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade é o [QD-V4120-COMPLIANCE](docs/quality/QD-V4120-COMPLIANCE.md).
 
 Os requisitos da ASVS estão mapeados em [SECURITY.md](SECURITY.md); os registros das versões anteriores ficam em [docs/quality](docs/quality).
 
@@ -349,7 +361,8 @@ Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo);
 ## Documentação
 
 - [ADRs](docs/adr/): as decisões da 2.0.0, uma classe por falha e a lane das estruturas, e a da 2.1.0, cada estrutura guarda as suas próprias entradas.
-- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): os gates desta versão.
+- [QD-V4120-COMPLIANCE: kariricode/data-structure 2.2.0](docs/quality/QD-V4120-COMPLIANCE.md): os gates desta versão.
+- [QD-V4110-COMPLIANCE: kariricode/data-structure 2.1.0](docs/quality/QD-V4110-COMPLIANCE.md): os gates da 2.1.0.
 - [QD-V4103-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V4103-COMPLIANCE.md): os gates de um candidato anterior da 2.1.0.
 - [Baseline do DevKit 1.14.0](docs/quality/DEVKIT-1140-BASELINE.md): as medições feitas quando as verificações de complexidade cognitiva mudaram.
 - [QD-V480-COMPLIANCE: kariricode/data-structure](docs/quality/QD-V480-COMPLIANCE.md): os gates da Specification 4.8.1, medidos no CI.

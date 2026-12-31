@@ -81,12 +81,12 @@ final class ArrayStackTest extends TestCase
     }
 
     #[Test]
-    public function getItemsReturnsAllElementsInStack(): void
+    public function itemsReturnsAllElementsInStack(): void
     {
         $stack = new ArrayStack();
         $stack->push(1);
         $stack->push(2);
-        $this->assertSame([2, 1], $stack->getItems());
+        $this->assertSame([2, 1], $stack->items());
     }
 
     #[Test]

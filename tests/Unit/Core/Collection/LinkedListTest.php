@@ -18,7 +18,7 @@ final class LinkedListTest extends TestCase
     {
         $list = new LinkedList();
         $list->add(1);
-        $this->assertSame([1], $list->getItems());
+        $this->assertSame([1], $list->items());
     }
 
     #[Test]
@@ -31,7 +31,7 @@ final class LinkedListTest extends TestCase
         $list2 = new LinkedList();
         $list2->addAll($list1);
 
-        $this->assertSame([1, 2], $list2->getItems());
+        $this->assertSame([1, 2], $list2->items());
     }
 
     #[Test]
@@ -43,7 +43,7 @@ final class LinkedListTest extends TestCase
 
         $this->assertTrue($list->remove(1));
         $this->assertFalse($list->remove(3));
-        $this->assertSame([2], $list->getItems());
+        $this->assertSame([2], $list->items());
     }
 
     #[Test]
@@ -64,7 +64,7 @@ final class LinkedListTest extends TestCase
         $list->clear();
 
         $this->assertTrue($list->isEmpty());
-        $this->assertSame([], $list->getItems());
+        $this->assertSame([], $list->items());
     }
 
     #[Test]
@@ -78,13 +78,13 @@ final class LinkedListTest extends TestCase
     }
 
     #[Test]
-    public function getItemsReturnsAllElementsInList(): void
+    public function itemsReturnsAllElementsInList(): void
     {
         $list = new LinkedList();
         $list->add(1);
         $list->add(2);
 
-        $this->assertSame([1, 2], $list->getItems());
+        $this->assertSame([1, 2], $list->items());
     }
 
     #[Test]
@@ -137,7 +137,7 @@ final class LinkedListTest extends TestCase
         $list->add(3);
 
         $items = [];
-        foreach ($list->getItems() as $item) {
+        foreach ($list->items() as $item) {
             $items[] = $item;
         }
 
@@ -249,7 +249,7 @@ final class LinkedListTest extends TestCase
         $serialized = serialize($list);
         $unserializedList = unserialize($serialized);
 
-        $this->assertEquals($list->getItems(), $unserializedList->getItems());
+        $this->assertEquals($list->items(), $unserializedList->items());
     }
 
     #[Test]
@@ -261,13 +261,13 @@ final class LinkedListTest extends TestCase
 
         $clonedList = clone $list;
 
-        $this->assertEquals($list->getItems(), $clonedList->getItems());
+        $this->assertEquals($list->items(), $clonedList->items());
 
         // Modify the cloned list and ensure the original list remains unchanged
         $clonedList->add(3);
-        $this->assertNotEquals($list->getItems(), $clonedList->getItems());
-        $this->assertEquals([1, 2], $list->getItems());
-        $this->assertEquals([1, 2, 3], $clonedList->getItems());
+        $this->assertNotEquals($list->items(), $clonedList->items());
+        $this->assertEquals([1, 2], $list->items());
+        $this->assertEquals([1, 2, 3], $clonedList->items());
     }
 
     #[Test]
@@ -282,7 +282,7 @@ final class LinkedListTest extends TestCase
         $list->add(4);
         $list->set(0, 5);
 
-        $this->assertSame([5], $list->getItems());
+        $this->assertSame([5], $list->items());
     }
 
     // get() and set() take the parameter names of the contract's Indexable,

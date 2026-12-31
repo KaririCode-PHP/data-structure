@@ -66,7 +66,7 @@ final class TreeSetTest extends TestCase
     {
         $this->set->add(1);
         $this->set->add(2);
-        $this->assertSame([1, 2], $this->set->getItems());
+        $this->assertSame([1, 2], $this->set->items());
     }
 
     #[Test]
@@ -204,9 +204,9 @@ final class TreeSetTest extends TestCase
         $other->add(2);
         $other->add(3);
 
-        $this->assertSame([1, 2, 3], $this->set->union(other: $other)->getItems());
-        $this->assertSame([2], $this->set->intersection(other: $other)->getItems());
-        $this->assertSame([1], $this->set->difference(other: $other)->getItems());
+        $this->assertSame([1, 2, 3], $this->set->union(other: $other)->items());
+        $this->assertSame([2], $this->set->intersection(other: $other)->items());
+        $this->assertSame([1], $this->set->difference(other: $other)->items());
     }
 
     // A permission granted on a copy must not reach the set it was copied from.
@@ -223,11 +223,11 @@ final class TreeSetTest extends TestCase
         $this->set->add(5);
         $this->set->remove(2);
 
-        $this->assertSame([2, 3, 4], $clone->getItems());
-        $this->assertSame([1, 3, 5], $this->set->getItems());
+        $this->assertSame([2, 3, 4], $clone->items());
+        $this->assertSame([1, 3, 5], $this->set->items());
 
         $clone->clear();
-        $this->assertSame([1, 3, 5], $this->set->getItems());
+        $this->assertSame([1, 3, 5], $this->set->items());
         $this->assertSame(3, $this->set->size());
     }
 
@@ -237,7 +237,7 @@ final class TreeSetTest extends TestCase
         $clone = clone $this->set;
         $clone->add(1);
 
-        $this->assertSame([1], $clone->getItems());
-        $this->assertSame([], $this->set->getItems());
+        $this->assertSame([1], $clone->items());
+        $this->assertSame([], $this->set->items());
     }
 }
