@@ -6,6 +6,9 @@ namespace KaririCode\DataStructure\Tests;
 
 use KaririCode\Contract\DataStructure\Behavioral\Comparable;
 use KaririCode\DataStructure\Core\Heap\BinaryHeap;
+use KaririCode\DataStructure\Exception\DsCode;
+use KaririCode\DataStructure\Exception\InvalidHeapTypeException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -239,7 +242,7 @@ final class BinaryHeapTest extends TestCase
     }
 
     #[Test]
-    public function insertLosesNoElementWhenAComparisonFails(): void
+    public function insertLeavesTheHeapUnchangedWhenAComparisonFails(): void
     {
         foreach (range(0, 3) as $index) {
             $fails = false;
@@ -266,8 +269,104 @@ final class BinaryHeapTest extends TestCase
                 $fails = false;
             }
 
-            $this->assertSame(array_values($elements), $this->pollAll($heap), "insert($index)");
+            $this->assertSame([$elements[1], $elements[2], $elements[3]], $this->pollAll($heap), "insert($index)");
         }
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    #[DataProvider('invalidTypes')]
+    public function rejectsUnsupportedHeapTypes(string $type): void
+    {
+        try {
+            new BinaryHeap($type);
+            self::fail('Unsupported type was accepted');
+        } catch (InvalidHeapTypeException $failure) {
+            self::assertSame(DsCode::InvalidHeapType, $failure->errorCode);
+            self::assertSame("[DS_5405] The heap type must be 'min' or 'max'.", $failure->getMessage());
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function invalidTypes(): iterable
+    {
+        yield 'empty' => [''];
+        yield 'uppercase' => ['MAX'];
+        yield 'unknown' => ['median'];
+        yield 'whitespace' => ['min '];
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function comparisonCases(): iterable
+    {
+        foreach (['min', 'max'] as $type) {
+            foreach (['add', 'insert', 'poll', 'down', 'up'] as $operation) {
+                yield "$type-$operation" => [$type, $operation];
+            }
+        }
+    }
+
+    #[Test]
+    #[DataProvider('comparisonCases')]
+    public function everyComparisonFailureLeavesTheHeapUnchanged(string $type, string $operation): void
+    {
+        // Measure the successful operation first, then fail each comparison
+        // individually on a fresh heap; include both removal directions.
+        $count = $this->exerciseComparisonFailure($type, $operation, 0);
+        self::assertGreaterThan(0, $count);
+        for ($failAt = 1; $failAt <= $count; ++$failAt) {
+            $this->exerciseComparisonFailure($type, $operation, $failAt);
+        }
+    }
+
+    private function exerciseComparisonFailure(string $type, string $operation, int $failAt): int
+    {
+        $count = 0;
+        $armed = false;
+        $cause = new \DomainException('comparison failed');
+        $items = [];
+        $heap = new BinaryHeap($type);
+        $sign = 'min' === $type ? 1 : -1;
+        foreach ([1, 8, 2, 9, 10, 3, 4, 0] as $rank) {
+            $item = $this->createStub(Comparable::class);
+            $item->method('compareTo')->willReturnCallback(
+                static function (mixed $other) use (&$count, &$armed, &$items, $rank, $sign, $failAt, $cause): int {
+                    if ($armed && ++$count === $failAt) {
+                        throw $cause;
+                    }
+
+                    return $sign * ($rank <=> array_search($other, $items, true));
+                },
+            );
+            $items[$rank] = $item;
+            if (0 !== $rank) {
+                $heap->add($item);
+            }
+        }
+        $storage = new \ReflectionProperty(BinaryHeap::class, 'heap');
+        $before = $storage->getValue($heap);
+        $armed = true;
+
+        try {
+            match ($operation) {
+                'add' => $heap->add($items[0]),
+                'insert' => $heap->insert(3, $items[0]),
+                'poll' => $heap->poll(),
+                'down' => $heap->remove($items[2]),
+                default => $heap->remove($items[9]),
+            };
+            self::assertSame(0, $failAt, 'Expected a comparator exception');
+        } catch (\DomainException $failure) {
+            self::assertSame($cause, $failure);
+            self::assertSame($failAt, $count);
+            self::assertSame($before, $storage->getValue($heap));
+            $armed = false;
+            self::assertSame(7, $heap->size());
+            self::assertSame($items[1], $heap->peek());
+            self::assertSame([$items[1], $items[2], $items[3], $items[4], $items[8], $items[9], $items[10]], $this->pollAll($heap));
+        }
+
+        return $count;
     }
 
     #[Test]

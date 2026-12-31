@@ -8,6 +8,7 @@ use KaririCode\Contract\DataStructure\Behavioral\Comparable;
 use KaririCode\Contract\DataStructure\Behavioral\Countable;
 use KaririCode\Contract\DataStructure\Heap;
 use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
+use KaririCode\DataStructure\Exception\InvalidHeapTypeException;
 
 /**
  * Selects the next minimum or maximum value from an in-memory priority heap.
@@ -15,7 +16,7 @@ use KaririCode\DataStructure\Exception\IndexOutOfRangeException;
  * Preconditions: Pass 'min' or 'max' as the heap type and mutually comparable values. Comparable objects supply comparison through compareTo(). insert() takes an index from 0 to size(), but the heap order decides where the element ends up. Arbitrary value removal first searches the heap. Bound collection growth before insertion.
  * Thread-safety: Mutable instance; do not share unsynchronized writes.
  *
- * Side effects: Insertion, removal and polling reorder heap storage; no I/O other than effects of comparison code owned by the caller.
+ * Side effects: Insertion, removal and polling reorder heap storage only after comparisons succeed. A comparison failure leaves the heap-owned structure unchanged; comparator side effects and reentrant mutations are outside this guarantee.
  *
  * Example:
  * ```php
@@ -42,6 +43,10 @@ class BinaryHeap implements Heap, Countable
 
     public function __construct(string $type = 'min')
     {
+        if ('min' !== $type && 'max' !== $type) {
+            throw InvalidHeapTypeException::unsupported();
+        }
+
         $this->heap = [];
         $this->type = $type;
     }
@@ -49,8 +54,8 @@ class BinaryHeap implements Heap, Countable
     #[\Override]
     public function add(mixed $element): void
     {
-        $this->heap[] = $element;
-        $this->heapifyUp();
+        $index = $this->size();
+        $this->rise($index, $element, $index);
     }
 
     #[\Override]
@@ -61,9 +66,9 @@ class BinaryHeap implements Heap, Countable
         }
 
         // The Heap contract asks for an index, but the heap order decides the
-        // place. The element goes to the end first, so no other one is displaced.
-        $this->heap[] = $element;
-        $this->heapifyUp();
+        // place. Plan the insertion before changing any element.
+        $index = $this->size();
+        $this->rise($index, $element, $index);
     }
 
     #[\Override]
@@ -98,7 +103,7 @@ class BinaryHeap implements Heap, Countable
         if ($index < $end) {
             $last = $this->heap[$end];
             if ($index > 0 && $this->compare($last, $this->heap[($index - 1) >> 1])) {
-                $this->rise($index, $last);
+                $this->rise($index, $last, ($index - 1) >> 1);
             } else {
                 $this->heapifyDown($index);
             }
@@ -107,9 +112,8 @@ class BinaryHeap implements Heap, Countable
     }
 
     /** Locate the destination before shifting any ancestors. */
-    private function rise(int $index, mixed $last): void
+    private function rise(int $index, mixed $last, int $target): void
     {
-        $target = ($index - 1) >> 1;
         while ($target > 0 && $this->compare($last, $this->heap[($target - 1) >> 1])) {
             $target = ($target - 1) >> 1;
         }
@@ -136,20 +140,6 @@ class BinaryHeap implements Heap, Countable
     public function isEmpty(): bool
     {
         return empty($this->heap);
-    }
-
-    private function heapifyUp(?int $index = null): void
-    {
-        $index ??= $this->size() - 1;
-        while ($index > 0) {
-            $parentIndex = ($index - 1) >> 1;
-            if ($this->compare($this->heap[$index], $this->heap[$parentIndex])) {
-                $this->swap($index, $parentIndex);
-                $index = $parentIndex;
-            } else {
-                break;
-            }
-        }
     }
 
     private function heapifyDown(int $index): void
@@ -184,11 +174,6 @@ class BinaryHeap implements Heap, Countable
             $start = $child;
         }
         $this->heap[$start] = $last;
-    }
-
-    private function swap(int $i, int $j): void
-    {
-        [$this->heap[$i], $this->heap[$j]] = [$this->heap[$j], $this->heap[$i]];
     }
 
     private function compare(mixed $a, mixed $b): bool
