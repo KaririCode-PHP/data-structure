@@ -272,10 +272,10 @@ assert($deque->peekLast() === "Primeiro");
 - `TreeMap` e `TreeSet` comparam strings numéricas como números, como o PHP faz: `"1"` e `"01"` são uma só chave. Não os use para distinguir códigos assim.
 - `TreeMap::items()` e o `foreach` convertem as chaves em chaves de array do PHP: `1.2` e `1.7` viram uma só entrada. `keys()` e `values()` dão todas as entradas.
 - `TreeMap`, `TreeSet` e `BinaryHeap` usam a comparação do PHP para valores comuns; o heap também aceita objetos que implementam `Comparable`. Use uma ordenação consistente e não misture domínios de chave incompatíveis.
-- O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa. Não serialize um mapa com chaves que são objetos: `serialize()` grava os objetos-chave, com os dados privados deles, e falha se um deles guarda uma closure; depois de `unserialize()` os hashes estão vencidos, então um objeto-chave não encontra mais a sua entrada e um objeto qualquer pode encontrá-la.
+- O `HashMap` normaliza chaves escalares como chaves de array do PHP: `1`, `true`, `"1"` e `1.9` são uma só chave. Uma chave que é objeto é guardada como o seu `spl_object_hash()`, e `keys()` devolve esse hash, não o objeto. O mapa mantém o objeto na memória até você remover a entrada ou limpar o mapa. Chaves de objetos pertencem ao mapa vivo; a serialização nativa não é suportada. Persista registros explícitos com identificadores escalares e valores ([ADR-004](docs/adr/ADR-004-object-key-serialization.md)).
 - As chaves de `ArrayList` são ints ou strings; qualquer outro tipo de chave é recusado em tempo de execução.
 - `BinaryHeap::insert()` existe pelo contrato `Heap`: ele acrescenta o elemento, e a ordem do heap, não o índice, decide onde ele fica. `add()` faz o mesmo sem índice.
-- Qualquer tipo de heap diferente de `'min'` é um max-heap: um tipo escrito errado não é recusado.
+- Somente `'min'` e `'max'` são aceitos; tipos inválidos lançam `InvalidHeapTypeException`. Se uma comparação lançar durante adição, inserção, extração ou remoção, a estrutura do heap permanece intacta. Efeitos do comparador e mutações reentrantes não são revertidos.
 - `TreeMap` e `TreeSet` tratam objetos que o PHP não sabe ordenar, como instâncias de duas classes, como uma só chave: o conjunto fica com o primeiro e o mapa troca o valor.
 - Valores de mesma prioridade saem de um `BinaryHeap` sem ordem fixa, e não na ordem de chegada.
 - As coleções guardam `mixed`: não carregam tipos genéricos para a análise estática.
@@ -296,6 +296,7 @@ do pacote; nenhuma cabe a quem fez a requisição corrigir.
 | 5402 | `IndexOutOfRangeException` | `\OutOfRangeException` | `noElementAt(int\|string $index)` |
 | 5403 | `ElementNotFoundException` | `\OutOfRangeException` | `noEqualElement()` |
 | 5404 | `RootReplacementException` | `\InvalidArgumentException` | `withoutParent()` |
+| 5405 | `InvalidHeapTypeException` | `\InvalidArgumentException` | `unsupported()` |
 | 5470 | `BrokenInvariantException` | `\LogicException` | um por invariante rubro-negra do `TreeMap` |
 
 Nenhuma mensagem repete uma chave, um índice ou um valor (E-047): o índice,
@@ -329,7 +330,7 @@ Os requisitos da ASVS estão mapeados em [SECURITY.md](SECURITY.md); os registro
 
 ## Compatibilidade
 
-Os 20 tipos públicos marcados com `@api` estão cobertos: dentro da 2.x, uma release não remove nem renomeia um tipo, um método público, uma propriedade pública, uma constante ou um caso de enum, e não muda uma assinatura de um jeito que quebre quem a chama (KaririCode Specification §32.3). O tipo marcado com `@internal` é implementação: outros pacotes não o usam, e ele pode mudar em qualquer release. Textos de mensagem, desempenho e formatos de cache ou serializados não fazem parte da promessa.
+Os 21 tipos públicos marcados com `@api` estão cobertos: dentro da 2.x, uma release não remove nem renomeia um tipo, um método público, uma propriedade pública, uma constante ou um caso de enum, e não muda uma assinatura de um jeito que quebre quem a chama (KaririCode Specification §32.3). O tipo marcado com `@internal` é implementação: outros pacotes não o usam, e ele pode mudar em qualquer release. Textos de mensagem, desempenho e formatos de cache ou serializados não fazem parte da promessa.
 
 A 2.1.0 faz três exceções, para corrigir resultados errados:
 

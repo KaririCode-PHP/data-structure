@@ -45,6 +45,7 @@ enum DsCode: int implements ErrorCode
     case IndexOutOfRange = 5402;
     case ElementNotFound = 5403;
     case RootReplacement = 5404;
+    case InvalidHeapType = 5405;
     case BrokenInvariant = 5470;
 
     #[Override]

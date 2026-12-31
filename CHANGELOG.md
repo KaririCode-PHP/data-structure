@@ -5,11 +5,23 @@ All notable changes to this package are documented here. The format follows
 follows [Semantic Versioning](https://semver.org/). Releases before 1.2.0 are
 described on the [GitHub releases page](https://github.com/KaririCode-PHP/data-structure/releases).
 
-## [Unreleased]
+## [Unreleased] — next major (3.0.0)
+
+### Changed
+
+- **Breaking:** BinaryHeap rejects any type except `min` and `max` with
+  `InvalidHeapTypeException` (DS_5405), rather than silently choosing max.
+- **Breaking:** Failed heap insertion no longer retains the attempted element.
 
 ### Fixed
 
-- Preserve heap order when a comparison throws.
+- Preserve heap storage when a comparison throws during add, insert, poll or remove.
+  Comparisons are planned before writes, without copying the entire heap.
+
+### Documentation
+
+- Accept ADR-004: object keys are live-map identities, not portable identifiers.
+  Use explicit scalar identifiers and values for persistence.
 
 ## [2.2.0] — 2026-12-30
 

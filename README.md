@@ -270,10 +270,10 @@ assert($deque->peekLast() === "First");
 - `TreeMap` and `TreeSet` compare numeric strings as numbers, as PHP does: `"1"` and `"01"` are one key. Do not use them to keep such codes apart.
 - `TreeMap::items()` and `foreach` turn keys into PHP array keys: `1.2` and `1.7` become one entry. `keys()` and `values()` give every entry.
 - `TreeMap`, `TreeSet` and `BinaryHeap` use PHP's comparison for ordinary values; a heap also accepts objects implementing `Comparable`. Use a consistent ordering and do not mix incompatible key domains.
-- `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map. Do not serialize a map with object keys: `serialize()` writes the key objects, their private data included, and fails on one that holds a closure; after `unserialize()` the hashes are stale, so a key object no longer finds its entry and an unrelated object can find it.
+- `HashMap` normalizes scalar keys as PHP array keys: `1`, `true`, `"1"` and `1.9` are one key. An object key is stored as its `spl_object_hash()`, and `keys()` gives that hash, not the object. The map keeps the object in memory until you remove its entry or clear the map. Object keys belong to a live map; native serialization is unsupported. Persist explicit scalar identifier/value records instead ([ADR-004](docs/adr/ADR-004-object-key-serialization.md)).
 - `ArrayList` keys are ints or strings; any other key type is refused at runtime.
 - `BinaryHeap::insert()` exists for the `Heap` contract: it adds the element, and the heap order, not the index, decides where it ends up. `add()` does the same without an index.
-- Any heap type other than `'min'` is a max-heap: a misspelled type is not refused.
+- Only `'min'` and `'max'` are accepted; an unsupported type raises `InvalidHeapTypeException`. If a comparison throws during addition, insertion, polling or removal, the heap-owned structure is unchanged. Comparator side effects and reentrant mutations are not rolled back.
 - `TreeMap` and `TreeSet` treat objects that PHP cannot order, such as instances of two classes, as one key: the set keeps the first and the map replaces its value.
 - Values of equal priority leave a `BinaryHeap` in no fixed order, not in the order they arrived.
 - The collections hold `mixed`: they carry no generic types for static analysis.
@@ -294,6 +294,7 @@ failure, and `$errorCode` is a `DsCode`.
 | 5402 | `IndexOutOfRangeException` | `\OutOfRangeException` | `noElementAt(int\|string $index)` |
 | 5403 | `ElementNotFoundException` | `\OutOfRangeException` | `noEqualElement()` |
 | 5404 | `RootReplacementException` | `\InvalidArgumentException` | `withoutParent()` |
+| 5405 | `InvalidHeapTypeException` | `\InvalidArgumentException` | `unsupported()` |
 | 5470 | `BrokenInvariantException` | `\LogicException` | one per red-black invariant of `TreeMap` |
 
 A message never repeats a key, an index or a value (E-047): the index, the
@@ -327,7 +328,7 @@ The ASVS requirements are mapped in [SECURITY.md](SECURITY.md); the records of e
 
 ## Compatibility
 
-The 20 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 21 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification §32.3). The 1 type tagged `@internal` is implementation: other packages do not use it, and it may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 2.1.0 makes three exceptions, to correct wrong results:
 
