@@ -271,13 +271,11 @@ final class TreeMapTest extends TestCase
 
         $reflection = new \ReflectionClass(TreeMap::class);
         $rootProperty = $reflection->getProperty('root');
-        $rootProperty->setAccessible(true);
 
         $u = $rootProperty->getValue($this->treeMap);
         $v = new TreeMapNode(20, 'twenty');
 
         $transplantMethod = $reflection->getMethod('transplant');
-        $transplantMethod->setAccessible(true);
 
         $transplantMethod->invoke($this->treeMap, $u, $v);
 
@@ -395,13 +393,11 @@ final class TreeMapTest extends TestCase
 
         $reflection = new \ReflectionClass(TreeMap::class);
         $rootProperty = $reflection->getProperty('root');
-        $rootProperty->setAccessible(true);
 
         $root = $rootProperty->getValue($this->treeMap);
         $node = $root->left;
 
         $deleteNodeMethod = $reflection->getMethod('deleteNode');
-        $deleteNodeMethod->setAccessible(true);
 
         $deleteNodeMethod->invoke($this->treeMap, $root);
 
@@ -649,7 +645,6 @@ final class TreeMapTest extends TestCase
     {
         $reflection = new \ReflectionClass($this->treeMap);
         $rootProperty = $reflection->getProperty('root');
-        $rootProperty->setAccessible(true);
 
         return $rootProperty->getValue($this->treeMap);
     }
@@ -659,7 +654,6 @@ final class TreeMapTest extends TestCase
     {
         $reflection = new \ReflectionClass($this->treeMap);
         $rootProperty = $reflection->getProperty('root');
-        $rootProperty->setAccessible(true);
         $root = $rootProperty->getValue($this->treeMap);
 
         return $this->countNodesRecursive($root);
@@ -680,7 +674,6 @@ final class TreeMapTest extends TestCase
     {
         $reflection = new \ReflectionClass($this->treeMap);
         $rootProperty = $reflection->getProperty('root');
-        $rootProperty->setAccessible(true);
         $root = $rootProperty->getValue($this->treeMap);
 
         return $this->printTree($root);

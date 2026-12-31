@@ -74,12 +74,7 @@ class BinaryHeap implements Heap, Countable
         }
 
         $root = $this->heap[0];
-        $lastElement = array_pop($this->heap);
-
-        if (! $this->isEmpty()) {
-            $this->heap[0] = $lastElement;
-            $this->heapifyDown();
-        }
+        $this->removeAt(0);
 
         return $root;
     }
@@ -92,15 +87,38 @@ class BinaryHeap implements Heap, Countable
             return false;
         }
 
-        $lastElement = array_pop($this->heap);
-
-        if ($index < $this->size()) {
-            $this->heap[$index] = $lastElement;
-            $this->heapifyUp($index);
-            $this->heapifyDown($index);
-        }
+        $this->removeAt($index);
 
         return true;
+    }
+
+    private function removeAt(int $index): void
+    {
+        $end = $this->size() - 1;
+        if ($index < $end) {
+            $last = $this->heap[$end];
+            if ($index > 0 && $this->compare($last, $this->heap[($index - 1) >> 1])) {
+                $this->rise($index, $last);
+            } else {
+                $this->heapifyDown($index);
+            }
+        }
+        array_pop($this->heap);
+    }
+
+    /** Locate the destination before shifting any ancestors. */
+    private function rise(int $index, mixed $last): void
+    {
+        $target = ($index - 1) >> 1;
+        while ($target > 0 && $this->compare($last, $this->heap[($target - 1) >> 1])) {
+            $target = ($target - 1) >> 1;
+        }
+        while ($index > $target) {
+            $parent = ($index - 1) >> 1;
+            $this->heap[$index] = $this->heap[$parent];
+            $index = $parent;
+        }
+        $this->heap[$target] = $last;
     }
 
     #[\Override]
@@ -134,30 +152,38 @@ class BinaryHeap implements Heap, Countable
         }
     }
 
-    private function heapifyDown(int $index = 0): void
+    private function heapifyDown(int $index): void
     {
-        $size = $this->size();
+        $size = $this->size() - 1;
 
+        $path = [];
+        $start = $index;
+        $last = $this->heap[$size];
         while (true) {
             $leftChild = ($index << 1) + 1;
             $rightChild = ($index << 1) + 2;
             $largest = $index;
 
-            if ($leftChild < $size && $this->compare($this->heap[$leftChild], $this->heap[$largest])) {
+            if ($leftChild < $size && $this->compare($this->heap[$leftChild], $last)) {
                 $largest = $leftChild;
             }
 
-            if ($rightChild < $size && $this->compare($this->heap[$rightChild], $this->heap[$largest])) {
+            if ($rightChild < $size && $this->compare($this->heap[$rightChild], ($largest === $index ? $last : $this->heap[$largest]))) {
                 $largest = $rightChild;
             }
 
             if ($largest !== $index) {
-                $this->swap($index, $largest);
+                $path[] = $largest;
                 $index = $largest;
             } else {
                 break;
             }
         }
+        foreach ($path as $child) {
+            $this->heap[$start] = $this->heap[$child];
+            $start = $child;
+        }
+        $this->heap[$start] = $last;
     }
 
     private function swap(int $i, int $j): void
